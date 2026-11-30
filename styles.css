@@ -6767,8 +6767,9 @@ html.has-topbar {
   background: var(--cream);
   padding-bottom: 28px;
 }
-#testimonials + #provides {
-  padding-top: 28px;
+/* Comparison follows the warm What We Offer section directly — restore full top padding */
+#programmes + #comparison {
+  padding-top: clamp(32px, 4.5vw, 56px);
 }
 .testimonials {
   --t-gap: 20px;
@@ -7420,4 +7421,17 @@ html.has-topbar {
 /* cancel the links' own inner padding at the outer edges */
 .topbar-links {
   margin-right: -8px;
+}
+
+
+/* Very small phones (≤380px): keep hero icon labels on one word per line */
+@media (max-width: 380px) {
+  .hero-pillar {
+    padding: 4px 6px;
+  }
+  .hero-pillar-label {
+    font-size: 0.62rem;
+    letter-spacing: 0.03em;
+    overflow-wrap: normal;
+  }
 }
