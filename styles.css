@@ -7333,14 +7333,6 @@ html.has-topbar {
 .policy-step--static {
   cursor: default;
 }
-.policy-step--static:hover {
-  background: none;
-  border-color: transparent;
-  box-shadow: none;
-}
-.policy-step--static:hover .policy-step-icon {
-  transform: none;
-}
 
 /* Hero pillar icons: tinted, translucent backgrounds instead of plain white */
 .hero-pillar-icon {
