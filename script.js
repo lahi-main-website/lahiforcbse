@@ -870,7 +870,28 @@ function loadCMSData() {
 }
 
 // ── Authoritative local FAQ data ──────────────────────────────
+// FAQs are written into index.html by tools/build-faq.py (so crawlers can read them).
+// Read them from the page; fall back to fetching faq-data.json only if they're missing.
 function loadFAQData() {
+  var staticItems = document.querySelectorAll('#faq-list .faq-item[data-faq-category]');
+  if (staticItems.length) {
+    allFAQs = Array.prototype.map.call(staticItems, function(el) {
+      var q = el.querySelector('.faq-q-text');
+      var a = el.querySelector('.faq-answer-inner');
+      return {
+        category: el.getAttribute('data-faq-category') || '',
+        question: q ? q.textContent : '',
+        answer: a ? a.textContent : '',
+        status: 'Active',
+        _el: el
+      };
+    });
+    console.log('[LAHI FAQ] ✅ Using', allFAQs.length, 'FAQs already in the page');
+    renderFAQCategories();
+    renderFAQs();
+    return;
+  }
+
   console.log('[LAHI FAQ] Loading authoritative local FAQ data...');
   console.log('[LAHI CMS] FAQ URL:', FAQ_JSON_URL);
   fetch(FAQ_JSON_URL)
@@ -1015,6 +1036,22 @@ function renderFAQs() {
   });
 
   console.log('[LAHI FAQ] FAQs after filtering:', filtered.length);
+
+  // Pre-built items (from index.html): show/hide them instead of rebuilding,
+  // so every question stays in the page for search engines.
+  if (allFAQs.length && allFAQs[0]._el) {
+    var visible = new Set(filtered.map(function(record) { return record.faq; }));
+    allFAQs.forEach(function(faq) {
+      var show = visible.has(faq);
+      faq._el.hidden = !show;
+      if (!show && faq._el.classList.contains('open')) toggleFAQItem(faq._el);
+    });
+    if (empty) {
+      empty.style.display = filtered.length ? 'none' : 'block';
+      if (!filtered.length) empty.querySelector('p').textContent = 'No FAQs match your search. Try a different keyword or category.';
+    }
+    return;
+  }
 
   if (filtered.length === 0) {
     list.innerHTML = '';

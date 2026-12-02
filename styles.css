@@ -8373,3 +8373,8 @@ html.has-topbar {
     transition: none;
   }
 }
+
+/* FAQ items are pre-rendered; filtering toggles [hidden] */
+.faq-item[hidden] {
+  display: none;
+}
