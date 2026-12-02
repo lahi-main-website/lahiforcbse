@@ -593,6 +593,7 @@ function setDirectionIcon(icon, direction, family) {
  
     document.getElementById('form-container').style.display = 'none';
     document.getElementById('success-msg').style.display = 'block';
+    if (window.lahiTrack) window.lahiTrack('generate_lead', { form_name: 'register_interest', interest: interest || '(not set)' });
   }
 
 // ══════════════════════════════════════════════════════════════

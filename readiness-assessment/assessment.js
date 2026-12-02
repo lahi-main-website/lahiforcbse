@@ -331,6 +331,7 @@
       body: JSON.stringify(payload)
     }).then(function () {
       try { localStorage.removeItem(DRAFT_KEY); } catch (err) { /* ignore */ }
+      if (window.lahiTrack) window.lahiTrack('generate_lead', { form_name: 'csl_readiness_assessment', budget_stage: payload.budgetStage || '' });
       showSuccess(payload);
     }).catch(function () {
       submitting = false;

@@ -6,6 +6,24 @@
   <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32x32.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Google Analytics (GA4) + Consent Mode v2: analytics cookies are used only after the visitor accepts (see analytics.js) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    (function () {
+      var choice = null;
+      try { choice = localStorage.getItem('lahi-analytics-consent'); } catch (e) {}
+      gtag('consent', 'default', {
+        analytics_storage: choice === 'granted' ? 'granted' : 'denied',
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied'
+      });
+    })();
+    gtag('js', new Date());
+    gtag('config', 'G-2FQH5SQFW0');
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-2FQH5SQFW0"></script>
   <title>What a Composite Skill Lab Is Not: 7 Mistakes CBSE Schools Should Avoid | Lend A Hand India</title>
   <meta name="description" content="A Composite Skill Lab is not a robotics room, a compliance box or a renamed ATL. Seven common CSL mistakes, and what CBSE schools should do instead." />
   <meta name="robots" content="index,follow" />
@@ -189,11 +207,12 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <p>© 2026 Lend A Hand India. All rights reserved.</p>
+      <p>© 2026 Lend A Hand India. All rights reserved. · <button type="button" class="footer-cookie-btn" data-cookie-settings>Cookie settings</button></p>
       <p>An initiative in collaboration with CBSE under <a href="../../index.html#policy">National Education Policy 2020</a></p>
     </div>
   </div>
 </footer>
+  <script src="../../analytics.js"></script>
   <script src="../../blog/blog.js"></script>
 </body>
 </html>
