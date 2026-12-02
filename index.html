@@ -61,6 +61,14 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="./styles.css" />
+    <!-- Google Analytics (GA4) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-2FQH5SQFW0"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag('js', new Date());
+      gtag('config', 'G-2FQH5SQFW0');
+    </script>
     <!-- Google Calendar Scheduling Button (lazy-loaded) -->
     <link href="https://calendar.google.com/calendar/scheduling-button-script.css" rel="stylesheet" />
   </head>
@@ -170,7 +178,7 @@
 
     <!-- NAV -->
     <nav>
-      <a href="#" class="nav-logo">
+      <a href="#" class="nav-logo" data-gtag-label="logo_home">
         <img
           src="./assets/logo-lahi.png"
           alt="Lend A Hand India — Building A Skilled Tomorrow"
@@ -203,10 +211,10 @@
         <li><a href="./blog/">Blogs</a></li>
       </ul>
       <div class="nav-ctas">
-        <a href="#register" class="nav-cta">Register Interest</a>
+        <a href="#register" class="nav-cta" data-gtag-label="register_interest_nav_desktop">Register Interest</a>
         <a href="https://calendar.app.google/NGyU42gqyEWC4U678" target="_blank" rel="noopener" class="nav-cta nav-cta-book">📅 Book a Call</a>
       </div>
-      <a href="#register-form" class="nav-cta mobile-header-cta">Register Interest</a>
+      <a href="#register-form" class="nav-cta mobile-header-cta" data-gtag-label="register_interest_mobile_header">Register Interest</a>
       <button class="nav-hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">
         <span></span><span></span><span></span>
       </button>
@@ -1398,9 +1406,9 @@
 
         <!-- Resource Tabs -->
         <div class="res-tabs reveal" role="tablist" aria-label="Resource categories">
-          <button class="res-tab active" data-tab="guides" onclick="switchResTab(this)" role="tab" aria-selected="true">📚 Guides &amp; Tools</button>
-          <button class="res-tab" data-tab="webinars" onclick="switchResTab(this)" role="tab" aria-selected="false">🎥 Webinar Library</button>
-          <button class="res-tab" data-tab="brochures" onclick="switchResTab(this)" role="tab" aria-selected="false">📄 Downloadable Brochures</button>
+          <button class="res-tab active" data-tab="guides" data-gtag-label="resource_tab_guides" onclick="switchResTab(this)" role="tab" aria-selected="true">📚 Guides &amp; Tools</button>
+          <button class="res-tab" data-tab="webinars" data-gtag-label="resource_tab_webinars" onclick="switchResTab(this)" role="tab" aria-selected="false">🎥 Webinar Library</button>
+          <button class="res-tab" data-tab="brochures" data-gtag-label="resource_tab_brochures" onclick="switchResTab(this)" role="tab" aria-selected="false">📄 Downloadable Brochures</button>
         </div>
 
         <!-- ─────────────────────────────────────────────────────────
@@ -1614,7 +1622,7 @@
           <div class="footer-col">
             <h4>On This Page</h4>
             <ul>
-              <li><a href="#about">About LAHI</a></li>
+              <li><a href="#about" data-gtag-label="about_lahi_footer">About LAHI</a></li>
               <!-- <li><a href="#policy">NEP-NCF Context</a></li> -->
               <li><a href="#programmes">What We Offer</a></li>
               <!-- <li><a href="#timetable-gen">Timetable Generator</a></li> -->
