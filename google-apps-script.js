@@ -156,6 +156,10 @@ function testAPI() {
  *  TEST: run testReadinessSubmission() from the editor; check the sheet and inbox.
  */
 
+// Google Sheet that stores the form responses. Paste the ID of the dedicated responses sheet here
+// (the long code in its URL: docs.google.com/spreadsheets/d/<THIS PART>/edit). If left as-is,
+// responses go to a "Readiness Assessment" tab in the CMS sheet (SPREADSHEET_ID) instead.
+const READINESS_SPREADSHEET_ID = 'PASTE_RESPONSES_SHEET_ID_HERE';
 const READINESS_SHEET = 'Readiness Assessment';
 const NOTIFY_EMAIL = 'schools@lendahandindia.org'; // set to '' to stop team notifications
 const READINESS_COLUMNS = [
@@ -204,14 +208,7 @@ function saveReadinessRow(data) {
   const lock = LockService.getScriptLock();
   lock.waitLock(20000);
   try {
-    const ss = SpreadsheetApp.openById(SPREADSHEET_ID);
-    let sheet = ss.getSheetByName(READINESS_SHEET);
-    if (!sheet) {
-      sheet = ss.insertSheet(READINESS_SHEET);
-      sheet.appendRow(READINESS_COLUMNS.map(c => c[1]));
-      sheet.setFrozenRows(1);
-      sheet.getRange(1, 1, 1, READINESS_COLUMNS.length).setFontWeight('bold');
-    }
+    const sheet = getReadinessSheet();
     const row = READINESS_COLUMNS.map(([key]) => {
       let v = data[key];
       if (key === 'submittedAt') v = new Date();
@@ -227,6 +224,39 @@ function saveReadinessRow(data) {
   } finally {
     lock.releaseLock();
   }
+}
+
+function readinessSpreadsheetId() {
+  return /^PASTE_/.test(READINESS_SPREADSHEET_ID) ? SPREADSHEET_ID : READINESS_SPREADSHEET_ID;
+}
+
+/** Returns the responses tab, creating it with a formatted header row if it doesn't exist yet. */
+function getReadinessSheet() {
+  const ss = SpreadsheetApp.openById(readinessSpreadsheetId());
+  let sheet = ss.getSheetByName(READINESS_SHEET);
+  if (!sheet) {
+    sheet = ss.insertSheet(READINESS_SHEET);
+    const header = sheet.getRange(1, 1, 1, READINESS_COLUMNS.length);
+    header.setValues([READINESS_COLUMNS.map(c => c[1])])
+      .setFontWeight('bold').setBackground('#894b07').setFontColor('#ffffff').setWrap(true);
+    sheet.setFrozenRows(1);
+    sheet.getRange('A:A').setNumberFormat('dd mmm yyyy, hh:mm');  // Submitted At
+    sheet.getRange('G:G').setNumberFormat('@');                   // phone numbers as text
+    sheet.setColumnWidths(1, READINESS_COLUMNS.length, 180);
+  }
+  return sheet;
+}
+
+/**
+ * ONE-TIME SETUP — run from the editor after pasting READINESS_SPREADSHEET_ID.
+ * Creates and formats the "Readiness Assessment" tab, then logs the sheet's link.
+ */
+function setupReadinessSheet() {
+  const sheet = getReadinessSheet();
+  const ss = sheet.getParent();
+  const blank = ss.getSheets().find(s => s.getName() !== READINESS_SHEET && s.getLastRow() === 0 && /^(Sheet1|Sheet 1)$/.test(s.getName()));
+  if (blank) ss.deleteSheet(blank);  // remove the empty default tab of a new spreadsheet
+  Logger.log('Responses will be saved to "' + READINESS_SHEET + '" in: ' + ss.getUrl());
 }
 
 /** Builds the confirmation email (shared by the real send and the preview). */
