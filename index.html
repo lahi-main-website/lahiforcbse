@@ -1,11 +1,29 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="has-topbar">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" href="./favicon.ico" sizes="16x16 32x32 48x48" />
     <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32x32.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Google Analytics (GA4) + Consent Mode v2: analytics cookies are used only after the visitor accepts (see analytics.js) -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      (function () {
+        var choice = null;
+        try { choice = localStorage.getItem('lahi-analytics-consent'); } catch (e) {}
+        gtag('consent', 'default', {
+          analytics_storage: choice === 'granted' ? 'granted' : 'denied',
+          ad_storage: 'denied',
+          ad_user_data: 'denied',
+          ad_personalization: 'denied'
+        });
+      })();
+      gtag('js', new Date());
+      gtag('config', 'G-2FQH5SQFW0');
+    </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-2FQH5SQFW0"></script>
     <title>Lend A Hand India × CBSE — Skill Education for NEP-NCF</title>
     <meta
       name="description"
@@ -22,31 +40,19 @@
       content="Teacher training, Composite Skill Labs, career guidance and internships that help CBSE schools build skill education they can run on their own."
     />
     <meta property="og:url" content="https://lahiforschools.lendahandindia.org/" />
-    <meta property="og:image" content="https://lahiforschools.lendahandindia.org/assets/logo-lahi.png" />
+    <meta property="og:image" content="https://lahiforschools.lendahandindia.org/assets/social/home-cover.jpg" />
+    <meta property="og:image:alt" content="LAHI for Schools: helping private schools plan and implement skill education" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:width" content="1200" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Lend A Hand India × CBSE — Skill Education for NEP-NCF" />
     <meta
       name="twitter:description"
       content="Teacher training, Composite Skill Labs, career guidance and internships that help CBSE schools build skill education they can run on their own."
     />
-    <meta name="twitter:image" content="https://lahiforschools.lendahandindia.org/assets/logo-lahi.png" />
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "Organization",
-        "name": "Lend A Hand India",
-        "url": "https://lahiforschools.lendahandindia.org/",
-        "logo": "https://lahiforschools.lendahandindia.org/assets/logo-lahi.png",
-        "description": "Lend A Hand India helps schools implement skill education aligned to NEP 2020 and CBSE, through teacher training, Composite Skill Labs, career guidance and internships.",
-        "sameAs": ["https://www.lendahandindia.org"],
-        "contactPoint": {
-          "@type": "ContactPoint",
-          "contactType": "customer support",
-          "email": "schools@lendahandindia.org",
-          "telephone": "+91-20-2563-0090"
-        }
-      }
-    </script>
+    <meta name="twitter:image" content="https://lahiforschools.lendahandindia.org/assets/social/home-cover.jpg" />
+    <meta name="twitter:image:alt" content="LAHI for Schools: helping private schools plan and implement skill education" />
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "@id": "https://lahiforschools.lendahandindia.org/#organization", "name": "Lend A Hand India", "url": "https://lahiforschools.lendahandindia.org/", "logo": "https://lahiforschools.lendahandindia.org/assets/logo-lahi.png", "description": "Lend A Hand India helps schools implement skill education aligned to NEP 2020 and CBSE, through teacher training, Composite Skill Labs, career guidance and internships.", "sameAs": ["https://www.lendahandindia.org", "https://www.youtube.com/@LendAHandIndia", "https://www.instagram.com/lendahandindia/", "https://www.facebook.com/lendahandindia/", "https://in.linkedin.com/company/lendahandindia"], "contactPoint": {"@type": "ContactPoint", "contactType": "customer support", "email": "schools@lendahandindia.org", "telephone": "+91-20-2563-0090"}}</script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -63,6 +69,9 @@
     <link rel="stylesheet" href="./styles.css" />
     <!-- Google Calendar Scheduling Button (lazy-loaded) -->
     <link href="https://calendar.google.com/calendar/scheduling-button-script.css" rel="stylesheet" />
+    <!-- FAQ-SCHEMA:START -->
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is Kaushal Bodh and who must implement it?", "acceptedAnswer": {"@type": "Answer", "text": "Kaushal Bodh textbooks developed by NCERT for classes VI–VIII have been made mandatory for all CBSE affiliated schools from the academic session 2025–26. The curriculum focuses on developing foundational competencies, fostering dignity of labour, and building awareness of the three forms of work — Work with Life Forms, Work with Machines & Materials, and Work in Human Services — through project-based learning."}}, {"@type": "Question", "name": "What is Kaushal Vikas, and when does it begin?", "acceptedAnswer": {"@type": "Answer", "text": "Kaushal Vikas (CBSE Subject Code 444), developed by NCERT for Class IX, has been made mandatory for all CBSE affiliated schools from the academic session 2026–27 onwards. It introduces learners to work-centered knowledge, skills, and values linked to local contexts and emerging economic opportunities. It replaces fragmented skill electives with a unified, board-assessed subject."}}, {"@type": "Question", "name": "Is Skill Education replacing an existing subject?", "acceptedAnswer": {"@type": "Answer", "text": "No. Kaushal Bodh (Classes VI–VIII) and Kaushal Vikas (Class IX) are standalone mandatory skill subjects. They are not a replacement of any existing subject. Schools should plan time allocation separately for these subjects."}}, {"@type": "Question", "name": "What does NEP 2020 actually say about skill education?", "acceptedAnswer": {"@type": "Answer", "text": "NEP 2020 mandates: no hard separation between vocational and academic streams; skill education as a Mandatory Full Mark Subject for Grades 6–10; 110 dedicated hours per year; exposure from Grade 6 onwards; and that by 2025, at least 50% of learners have meaningful vocational exposure. The Composite Skill Lab (CSL) is the institutional step towards this goal."}}, {"@type": "Question", "name": "Is Kaushal Bodh mandatory even for schools that already offer a skill elective in Classes IX–XII?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Kaushal Bodh (Classes VI–VIII) and Kaushal Vikas (Classes IX–X) are both mandatory under NEP 2020 and NCF-SE 2023. Existing skill electives in senior classes (XI–XII) are separate specialisations and continue independently."}}, {"@type": "Question", "name": "How many periods per week are required for skill education?", "acceptedAnswer": {"@type": "Answer", "text": "Schools must allocate 110 hours annually for skill education (Classes VI–X). This works out to approximately 4–5 periods per week. NCF-SE 2023 recommends combining these periods into blocks of 2 consecutive periods to allow meaningful hands-on work — a single period is too short for most practical activities."}}, {"@type": "Question", "name": "How do we make space in an already full timetable?", "acceptedAnswer": {"@type": "Answer", "text": "NCF-SE 2023 provides an illustrative timetable that slots Vocational Education (VE) in double periods, including Saturdays. Practical strategies include: using two working Saturdays per month exclusively for VE periods; clubbing skill periods into double-period blocks; mapping 110 hours per year backwards from the academic calendar; and reviewing existing timetable for redundant slots that can be repurposed."}}, {"@type": "Question", "name": "Will allocating 5 periods to vocational education reduce periods for other subjects?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, some trade-off in total periods is expected — this is deliberate under NEP 2020, which explicitly calls for reducing curriculum content to enhance essential learning and critical thinking. Schools are encouraged to align subject teachers (e.g., biology teacher for agriculture, chemistry for food processing) to contextualise skill learning across subjects."}}, {"@type": "Question", "name": "Is a Composite Skill Lab absolutely mandatory?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. CBSE Circular No. Skill-75/2024 (August 23, 2024) mandates all affiliated schools to set up a Composite Skill Lab (CSL). Schools seeking fresh CBSE affiliation must have a CSL with all necessary equipment. Existing schools must comply with the mandate."}}, {"@type": "Question", "name": "What is the minimum space requirement for a CSL?", "acceptedAnswer": {"@type": "Answer", "text": "One room of minimum 600 sq. ft for Classes VI–XII; OR two rooms of minimum 400 sq. ft each — one for Classes VI–X and one for Classes XI–XII. The room should have proper ventilation, at least two clear walls for pegboards, electrical wiring with 5A and 15A sockets, adequate lighting and fans, and ideally proximity to an outdoor/garden area."}}, {"@type": "Question", "name": "What does it cost to set up a CSL?", "acceptedAnswer": {"@type": "Answer", "text": "The estimated cost is ₹3–6 lakhs depending on skill subjects chosen, lab size, type of furniture, and quantities of tools required. This is a suggestive range — schools investing in branded or specialised equipment may spend more. Tool lists for all 13 sectors are available in the CBSE CSL Guidelines document."}}, {"@type": "Question", "name": "Can the CSL be combined with another existing lab like the IT lab or science lab?", "acceptedAnswer": {"@type": "Answer", "text": "Partially, with important caveats: The IT Lab can be leveraged for skill subjects requiring computers but cannot replace a CSL. The ATL/Tinkering Lab can supplement one form of work but cannot be designated as the CSL. The Makers Space Lab comes closest and may be converted if it meets all CSL specifications. The Home Science Lab can be used for food production but cannot replace the CSL."}}, {"@type": "Question", "name": "Which sectors/skill subjects should we choose for the CSL?", "acceptedAnswer": {"@type": "Answer", "text": "The school should choose skill subjects that cover all three forms of work (Life Forms; Machines & Materials; Human Services) and are locally relevant. Selection criteria:\n\n• Local context — what industries, farms, or services exist near the school that students can link to.\n• Availability of resources — tools, raw materials, and a teacher/trainer.\n• Access to local businesses for field visits, guest experts, and internship placements.\n• Aspirations of students and school management.\n\n📌 Note: NCF-SE 2023 recommends 6 vocations over Classes IX–X (2 per form of work) — the CSL should be equipped to support all 6."}}, {"@type": "Question", "name": "Who will teach Kaushal Vikas? Must we hire a new teacher?", "acceptedAnswer": {"@type": "Answer", "text": "Schools do not necessarily need to hire a new teacher. NCF-SE 2023 explicitly recognises that trained local practitioners and experienced community resource persons can deliver vocational courses. Options include: identifying an existing teacher with relevant competency; appointing a dedicated skill teacher; engaging a locally trained resource trainer (artisan, practitioner); or using guest expert sessions from local industries, farms, or NGOs."}}, {"@type": "Question", "name": "What training is available for teachers?", "acceptedAnswer": {"@type": "Answer", "text": "CBSE and organisations like Lend A Hand India conduct teacher training programmes on skill education pedagogy, curriculum, practical techniques, and safety. Schools should proactively reach out to CBSE and Lend A Hand India for scheduled training sessions. Contact schools@lendahandindia.org for implementation support."}}, {"@type": "Question", "name": "Can existing subject teachers teach the vocational subject with relevant training?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. An existing teacher with relevant subject background (science, home science, art) can be trained and assigned. This is the preferred approach for most schools. The key requirement is practical competency and willingness to facilitate hands-on learning — not just theoretical delivery."}}, {"@type": "Question", "name": "How does assessment work for Kaushal Bodh (Classes VI–VIII)?", "acceptedAnswer": {"@type": "Answer", "text": "Assessment for Kaushal Bodh is observation, portfolio, and project-based — not examination-based. Teachers assess students on: portfolio evidence (photos, samples, reflections, work records); quality and process of project work; skills demonstrated, not just final output; and values such as dignity of labour, teamwork, and attention to detail."}}, {"@type": "Question", "name": "How will Kaushal Vikas (Class 9–10) marks appear on the report card?", "acceptedAnswer": {"@type": "Answer", "text": "Kaushal Vikas is a marks-based, board-assessed subject. The report card will reflect marks (not just grades). The split is: 75% demonstration/portfolio-based and 25% written examination. For Class 10 board exams, it will be treated as a full subject with marks contributing to the overall score."}}, {"@type": "Question", "name": "Is the Kaushal Vikas exam a board paper or school assessment for Class 10?", "acceptedAnswer": {"@type": "Answer", "text": "It is a board-level subject (Subject Code 444). The Class 10 board exam will include a written component (25%) assessed by CBSE, alongside the school-assessed practical/portfolio component (75%). Schools should clarify the exact examination structure with CBSE as updated guidelines are issued."}}, {"@type": "Question", "name": "Is it mandatory to use the NCERT textbook for Kaushal Bodh/Kaushal Vikas?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, the NCERT textbook is the prescribed text for Kaushal Vikas (Class 9 onwards). For Kaushal Bodh (Classes VI–VIII), NCERT has developed Kaushal Bodh textbooks that schools should follow. While the schools can consider their own projects and vocations, the topics, project structure and curriculum must align with CBSE/NCERT criteria and guidelines."}}, {"@type": "Question", "name": "What evidence must schools maintain for Kaushal Bodh?", "acceptedAnswer": {"@type": "Answer", "text": "Schools should maintain: student portfolios (physical or digital folders with photos, samples, sketches, process notes from each project); teacher observation records; project documentation (topic, steps, outcomes, and student reflections); attendance and hours log confirming 110 hours per year are met; and Kaushal Mela records (photos, presentations from the year-end showcase)."}}]}</script>
+    <!-- FAQ-SCHEMA:END -->
   </head>
   <body>
     <svg class="direction-icon-sprite" aria-hidden="true" focusable="false">
@@ -102,23 +111,84 @@
         <rect width="256" height="256" fill="none"></rect>
         <polyline points="48 96 128 176 208 96" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="24"></polyline>
       </symbol>
+      <symbol id="policy-icon-document" viewBox="0 0 256 256">
+        <path d="M200,224H56a8,8,0,0,1-8-8V40a8,8,0,0,1,8-8h96l56,56V216A8,8,0,0,1,200,224Z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/>
+        <polyline points="152 32 152 88 208 88" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/>
+        <line x1="96" y1="136" x2="160" y2="136" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/>
+        <line x1="96" y1="168" x2="160" y2="168" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/>
+      </symbol>
+      <symbol id="policy-icon-framework" viewBox="0 0 256 256">
+        <circle cx="128" cy="60" r="28" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/>
+        <circle cx="60" cy="188" r="28" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/>
+        <circle cx="196" cy="188" r="28" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/>
+        <line x1="114" y1="84" x2="74" y2="164" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/>
+        <line x1="142" y1="84" x2="182" y2="164" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/>
+        <line x1="88" y1="188" x2="168" y2="188" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/>
+      </symbol>
+      <symbol id="policy-icon-institution" viewBox="0 0 256 256">
+        <polygon points="24 96 128 40 232 96 24 96" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/>
+        <line x1="56" y1="96" x2="56" y2="184" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/>
+        <line x1="104" y1="96" x2="104" y2="184" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/>
+        <line x1="152" y1="96" x2="152" y2="184" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/>
+        <line x1="200" y1="96" x2="200" y2="184" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/>
+        <line x1="32" y1="184" x2="224" y2="184" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/>
+        <line x1="16" y1="216" x2="240" y2="216" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/>
+      </symbol>
+      <symbol id="policy-icon-briefcase" viewBox="0 0 256 256">
+        <rect x="32" y="72" width="192" height="144" rx="8" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/>
+        <path d="M168,72V56a16,16,0,0,0-16-16H104A16,16,0,0,0,88,56V72" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/>
+        <path d="M224,126.1A191.3,191.3,0,0,1,128,152a191.3,191.3,0,0,1-96-25.9" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/>
+        <line x1="112" y1="120" x2="144" y2="120" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/>
+      </symbol>
     </svg>
+
+    <a class="skip-link" href="#home">Skip to content</a>
+
+    <!-- SOCIAL TOP BAR -->
+    <div class="topbar" role="complementary" aria-label="Contact and social links">
+      <div class="topbar-inner">
+        <a class="topbar-link topbar-link--mail" href="mailto:schools@lendahandindia.org" aria-label="Email Lend A Hand India at schools@lendahandindia.org">
+            <svg viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M40,52H216a12,12,0,0,1,12,12V192a12,12,0,0,1-12,12H40a12,12,0,0,1-12-12V64A12,12,0,0,1,40,52ZM44,70L128,146L212,70L212,92L128,168L44,92Z"/></svg>
+          <span class="topbar-mail-long">schools@lendahandindia.org</span>
+          <span class="topbar-mail-short">Email</span>
+        </a>
+        <ul class="topbar-links" aria-label="Lend A Hand India on social media">
+          <li>
+            <a class="topbar-link topbar-link--icon topbar-link--yt" href="https://www.youtube.com/@LendAHandIndia" target="_blank" rel="noopener" aria-label="Lend A Hand India on YouTube (opens in a new tab)" title="YouTube">
+              <svg viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M24,128c0,29.91,3.07,47.45,5.41,56.47A16,16,0,0,0,39,195.42C72.52,208.35,128,208,128,208s55.48.35,89-12.58a16,16,0,0,0,9.63-10.95c2.34-9,5.41-26.56,5.41-56.47s-3.07-47.45-5.41-56.47a16,16,0,0,0-9.63-11C183.48,47.65,128,48,128,48s-55.48-.35-89,12.58a16,16,0,0,0-9.63,11C27.07,80.54,24,98.09,24,128ZM112,92l52,36-52,36Z"/><path class="yt-play" fill="none" d="M112,92l52,36-52,36Z"/></svg>
+            </a>
+          </li>
+          <li>
+            <a class="topbar-link topbar-link--icon topbar-link--ig" href="https://www.instagram.com/lendahandindia/" target="_blank" rel="noopener" aria-label="Lend A Hand India on Instagram (opens in a new tab)" title="Instagram">
+              <svg viewBox="0 0 256 256" aria-hidden="true" focusable="false"><defs><radialGradient id="topbar-ig-gradient" gradientUnits="userSpaceOnUse" cx="77" cy="274" r="384"><stop offset="0" stop-color="#fdf497"/><stop offset="0.05" stop-color="#fdf497"/><stop offset="0.45" stop-color="#fd5949"/><stop offset="0.6" stop-color="#d6249f"/><stop offset="0.9" stop-color="#285aeb"/></radialGradient></defs><g class="ig-glyph"><rect x="32" y="32" width="192" height="192" rx="48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="18"/><circle cx="128" cy="128" r="40" fill="none" stroke="currentColor" stroke-miterlimit="10" stroke-width="18"/><circle class="ig-dot" cx="180" cy="76" r="13" fill="currentColor"/></g></svg>
+            </a>
+          </li>
+          <li>
+            <a class="topbar-link topbar-link--icon topbar-link--fb" href="https://www.facebook.com/lendahandindia/" target="_blank" rel="noopener" aria-label="Lend A Hand India on Facebook (opens in a new tab)" title="Facebook">
+              <svg viewBox="0 0 256 256" aria-hidden="true" focusable="false"><defs><mask id="topbar-fb-mask"><rect width="256" height="256" fill="#fff"/><path d="M170,86H153a25,25,0,0,0-25,25V240" fill="none" stroke="#000" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/><line x1="98" y1="144" x2="160" y2="144" stroke="#000" stroke-width="24" stroke-linecap="round"/></mask></defs><circle cx="128" cy="128" r="104" fill="currentColor" mask="url(#topbar-fb-mask)"/></svg>
+            </a>
+          </li>
+          <li>
+            <a class="topbar-link topbar-link--icon topbar-link--li" href="https://in.linkedin.com/company/lendahandindia" target="_blank" rel="noopener" aria-label="Lend A Hand India on LinkedIn (opens in a new tab)" title="LinkedIn">
+              <svg viewBox="0 0 256 256" aria-hidden="true" focusable="false"><defs><mask id="topbar-li-mask"><rect width="256" height="256" fill="#fff"/><line x1="88" y1="116" x2="88" y2="180" stroke="#000" stroke-width="24" stroke-linecap="round"/><line x1="124" y1="116" x2="124" y2="180" stroke="#000" stroke-width="24" stroke-linecap="round"/><path d="M124,144a30,30,0,0,1,60,0v36" fill="none" stroke="#000" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/><circle cx="88" cy="80" r="15" fill="#000"/></mask></defs><rect x="28" y="28" width="200" height="200" rx="28" fill="currentColor" mask="url(#topbar-li-mask)"/></svg>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
 
     <!-- NAV -->
     <nav>
-      <a href="#" class="nav-logo">
+      <a href="#" class="nav-logo" data-gtag-label="logo_home">
         <img
           src="./assets/logo-lahi.png"
           alt="Lend A Hand India — Building A Skilled Tomorrow"
         />
       </a>
       <ul class="nav-links">
-        <li><a href="#about">About LAHI</a></li>
-        <li><a href="#policy">NEP-NCF</a></li>
-        <li><a href="#programmes">Programmes</a></li>
-        <li><a href="#provides">What We Offer</a></li>
-        <li><a href="#visit">Virtual Tour of Karigar</a></li>
-        <li><a href="#gallery-mosaic">Gallery</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#programmes">What We Offer</a></li>
+        <li><a href="#partners">Partner Schools</a></li>
         <li class="dropdown" id="resources-dropdown">
           <button
             class="dropdown-toggle"
@@ -130,19 +200,22 @@
             <svg class="dropdown-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><use href="#direction-caret-down"></use></svg>
           </button>
           <ul class="dropdown-menu" id="resources-dropdown-menu">
-            <li><a href="#resources">Resources &amp; Circulars</a></li>
             <li><a href="#faq">FAQs</a></li>
-            <li><a href="#timetable-gen">Timetable</a></li>
+            <li><a href="#visit">Virtual Tour of Karigar</a></li>
+            <li><a href="#timetable-gen">Timetable Generator</a></li>
+            <li><a href="#resources-brochures">Downloadable Brochures</a></li>
+            <li><a href="#resources-webinars">Webinars</a></li>
+            <!-- <li><a href="#testimonials">Testimonials</a></li> -->
+            <li><a href="#gallery-mosaic">Gallery</a></li>
           </ul>
         </li>
-        <li><a href="#partners">Partner Schools</a></li>
-        <li><a href="./blog/">Blog</a></li>
+        <li><a href="./blog/">Blogs</a></li>
       </ul>
       <div class="nav-ctas">
-        <a href="#register" class="nav-cta">Register Interest</a>
+        <a href="#register" class="nav-cta" data-gtag-label="register_interest_nav_desktop">Register Interest</a>
         <a href="https://calendar.app.google/NGyU42gqyEWC4U678" target="_blank" rel="noopener" class="nav-cta nav-cta-book">📅 Book a Call</a>
       </div>
-      <a href="#register-form" class="nav-cta mobile-header-cta">Register Interest</a>
+      <a href="#register-form" class="nav-cta mobile-header-cta" data-gtag-label="register_interest_mobile_header">Register Interest</a>
       <button class="nav-hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">
         <span></span><span></span><span></span>
       </button>
@@ -150,12 +223,9 @@
 
     <!-- MOBILE NAV OVERLAY -->
     <div class="mobile-nav-overlay" id="mobile-nav">
-      <a href="#about" class="mobile-nav-link">About LAHI</a>
-      <a href="#policy" class="mobile-nav-link">NEP-NCF</a>
-      <a href="#programmes" class="mobile-nav-link">Programmes</a>
-      <a href="#provides" class="mobile-nav-link">What We Offer</a>
-      <a href="#visit" class="mobile-nav-link">Virtual Tour of Karigar</a>
-      <a href="#gallery-mosaic" class="mobile-nav-link">Gallery</a>
+      <a href="#about" class="mobile-nav-link">About Us</a>
+      <a href="#programmes" class="mobile-nav-link">What We Offer</a>
+      <a href="#partners" class="mobile-nav-link">Partner Schools</a>
       <div class="mobile-nav-dropdown">
         <button
           class="mobile-nav-link mobile-dropdown-toggle"
@@ -167,13 +237,16 @@
           <svg class="mobile-dropdown-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><use href="#direction-caret-down"></use></svg>
         </button>
         <div class="mobile-dropdown-menu" id="mobile-resources-menu">
-          <a href="#resources" class="mobile-sub-nav-link">Resources &amp; Circulars</a>
           <a href="#faq" class="mobile-sub-nav-link">FAQs</a>
-          <a href="#timetable-gen" class="mobile-sub-nav-link">Timetable</a>
+          <a href="#visit" class="mobile-sub-nav-link">Virtual Tour of Karigar</a>
+          <a href="#timetable-gen" class="mobile-sub-nav-link">Timetable Generator</a>
+          <a href="#resources-brochures" class="mobile-sub-nav-link">Downloadable Brochures</a>
+          <a href="#resources-webinars" class="mobile-sub-nav-link">Webinars</a>
+          <!-- <a href="#testimonials" class="mobile-sub-nav-link">Testimonials</a> -->
+          <a href="#gallery-mosaic" class="mobile-sub-nav-link">Gallery</a>
         </div>
       </div>
-      <a href="#partners" class="mobile-nav-link">Partner Schools</a>
-      <a href="./blog/" class="mobile-nav-link">Blog</a>
+      <a href="./blog/" class="mobile-nav-link">Blogs</a>
       <a href="#register-form" class="mobile-cta mobile-nav-link">Register Interest</a>
       <a href="https://calendar.app.google/NGyU42gqyEWC4U678" target="_blank" rel="noopener" class="mobile-cta mobile-cta-book mobile-nav-link">📅 Book a Call</a>
     </div>
@@ -188,30 +261,35 @@
           </div>
 
           <h1 class="hero-h1-animate">
-            <strong>Implement
-            NEP Skill Education in CBSE Schools</strong><br />
-            <span class="accent hero-subtitle-light"
-              >With Clarity, Not Trial and Error</span
-            >
+            Helping Schools in Planning and Implementing
+            <span class="accent">Skill Education.</span>
           </h1>
-          <p class="hero-sub hero-sub-animate">
-            CBSE timelines for skill education implementation begin in
-            2026–27—but most schools are still figuring out how to implement.<br />
-            With 20+ years of experience working with NCERT and State
-            Governments to drive skill education, Lend A Hand India brings deep policy and
-            implementation expertise.<br />
-            Its team members have contributed to<strong>
-              textbook development and Composite Skill Lab (CSL)
-              guidelines.</strong
-            ><br />
-            <strong>Lend A Hand India partners with CBSE schools across India</strong> to
-            implement NEP–NCF aligned skill education—sustainably and at scale.
-          </p>
+          <ul class="hero-pillars hero-sub-animate" aria-label="How we support schools">
+            <li class="hero-pillar">
+              <span class="hero-pillar-icon"><img src="./assets/icons/hero-readiness-assessment.svg" alt="" width="30" height="30" /></span>
+              <span class="hero-pillar-label">Readiness Assessment</span>
+            </li>
+            <li class="hero-pillar">
+              <span class="hero-pillar-icon"><img src="./assets/icons/hero-teacher-enablement.svg" alt="" width="30" height="30" /></span>
+              <span class="hero-pillar-label">Teacher Enablement</span>
+            </li>
+            <li class="hero-pillar">
+              <span class="hero-pillar-icon"><img src="./assets/icons/hero-operationalisation.svg" alt="" width="30" height="30" /></span>
+              <span class="hero-pillar-label">Operationalisation</span>
+            </li>
+            <li class="hero-pillar">
+              <span class="hero-pillar-icon"><img src="./assets/icons/hero-monitoring-mentoring.svg" alt="" width="30" height="30" /></span>
+              <span class="hero-pillar-label">Monitoring &amp; Mentoring</span>
+            </li>
+          </ul>
 
           <div class="hero-actions hero-actions-animate">
-            <a href="#register" class="btn-primary" id="conversation-register-cta" data-responsive-register-cta>
-              Start the Conversation
-              <svg class="direction-icon up-right-arrow-icon" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><use href="#direction-arrow-up-right"></use></svg>
+            <a href="#offer-csl" class="btn-primary" id="hero-csl-cta">
+              Enter a Composite Skill Lab
+              <svg class="direction-icon" viewBox="0 0 256 256" aria-hidden="true" focusable="false" style="width:1.1em;height:1.1em"><use href="#direction-arrow-right"></use></svg>
+            </a>
+            <a href="./readiness-assessment/" class="btn-secondary" id="hero-readiness-cta">
+              Take the CSL Readiness Assessment
             </a>
           </div>
 
@@ -233,24 +311,14 @@
 
         <div class="hero-right">
           <img
-            src="./assets/posters/Outreach%20brochure%20%28Private%20School%20Partnership%29.jpg"
+            src="./assets/posters/lahi-private-school-partnership-brochure.webp"
             alt="Lend A Hand India outreach brochure for private-school partnerships to implement NEP skill education"
             class="hero-image"
-            loading="eager"
-            fetchpriority="high"
-            decoding="async"
-          />
+            fetchpriority="high" width="900" height="1273" decoding="async" />
         </div>
       </div>
     </section>
 
-    <!-- PHOTO GALLERY STRIP -->
-    <!-- <div class="photo-gallery-strip">
-      <img src="./assets/p2.JPG" alt="Gardening & Nursery activity" />
-      <img src="./assets/p11.jpg" alt="Food Processing lab session" />
-      <img src="./assets/p4.jpg" alt="Students showcase electronics project" />
-      <img src="./assets/p5.jpg" alt="Electrical lab — soldering session" />
-    </div> -->
 
     <!-- ABOUT LAHI -->
     <section id="about">
@@ -272,14 +340,12 @@
             <div class="about-photo-collage">
               <img
                 class="photo-main"
-                src="./assets/p1.jpg"
-                alt="Students learning gardening and nursery skills"
-              />
+                src="./assets/students-gardening-plant-care.webp"
+                alt="Students caring for plants during a gardening and nursery session" width="1000" height="751" loading="lazy" decoding="async" />
               <img
                 class="photo-secondary"
-                src="./assets/p3.JPG"
-                alt="Students in food processing lab"
-              />
+                src="./assets/students-baking-food-processing-lab.webp"
+                alt="Students learning to bake in a food processing lab with their trainer" width="900" height="600" loading="lazy" decoding="async" />
               <div class="photo-accent-badge">
                 <div class="badge-num">20+</div>
                 <div class="badge-label">Years in Vocational Education</div>
@@ -303,9 +369,9 @@
           </div>
           <div class="about-highlights reveal">
             <div class="highlight-card">
-              <div class="highlight-icon">📊</div>
+              <div class="highlight-icon" aria-hidden="true">📊</div>
               <div class="highlight-body">
-                <h4>Economic Survey Recognition</h4>
+                <h3>Economic Survey Recognition</h3>
                 <p>
                   Recognised by the Ministry of Finance in the Economic Survey
                   2023–24 for transformative work in vocational education.
@@ -313,35 +379,34 @@
               </div>
             </div>
             <div class="highlight-card">
-              <div class="highlight-icon">📋</div>
+              <div class="highlight-icon" aria-hidden="true">🏛️</div>
               <div class="highlight-body">
-                <h4>Recognised by CBSE as an Institution of Eminence.</h4>
+                <h3>State Government Partner</h3>
                 <p>
-                  Recognised by CBSE as an <strong>Institution of Eminence</strong>, reflecting
-                  Karigar School of Applied Learning’s contribution to
-                  strengthening NEP 2020-aligned skill education and supporting
-                  CBSE’s efforts in building system readiness.
+                  Partnering with <strong>20+ State Governments</strong> on
+                  vocational education frameworks.
                 </p>
               </div>
             </div>
             <div class="highlight-card">
-              <div class="highlight-icon">🏛️</div>
+              <div class="highlight-icon" aria-hidden="true">📋</div>
               <div class="highlight-body">
-                <h4>State Government Partner</h4>
+                <h3>Policy &amp; Framework Contributions</h3>
                 <p>
-                  Partnering with <strong>20+ State Governments</strong> to design and implement
-                  vocational education frameworks, while contributing at the
-                  national level to <strong>Composite Skill Lab (CSL) set up guidelines</strong>
-                  and <strong>NCERT textbook development committees.</strong>
+                  Contributed to <strong>CBSE’s CSL setup guidelines</strong>.
+                  Represented on <strong>NCERT’s Skill Education Curricular Area
+                  Group</strong> and textbook development committee under NEP 2020.
                 </p>
               </div>
             </div>
             <div class="highlight-card">
-              <div class="highlight-icon">🏫</div>
+              <div class="highlight-icon" aria-hidden="true">🏅</div>
               <div class="highlight-body">
-                <h4>Deep Experience &amp; Teacher-Led Implementation</h4>
+                <h3>CBSE Institution of Eminence</h3>
                 <p>
-                  Worked across CBSE, state boards, government and private schools - directly with 20,000+ schools in more than 20+ states &amp; UTs. LAHI supports the full implementation journey while building teacher capacity for sustainable, long-term execution.
+                  Recognised by CBSE as an <strong>Institution of Eminence</strong>,
+                  Karigar advances NEP 2020-aligned skill education and strengthens
+                  system readiness for implementation.
                 </p>
               </div>
             </div>
@@ -353,78 +418,100 @@
     <!-- NEP-NCF POLICY CONTEXT -->
     <section id="policy">
       <div class="section-inner">
-        <div class="section-label reveal">Policy Context</div>
-        <h2 class="section-title reveal">
-          Is your school ready to implement
-          <span class="it">NEP 2020 Skill Education?</span>
-        </h2>
-        <div
-          class="policy-countdown reveal"
-          id="policy-countdown"
-          role="timer"
-          aria-label="Time remaining until 22 August 2027 at 11:59 PM India Standard Time"
-        >
-          <p class="countdown-kicker">Aug-2027 is closer than you think</p>
-          <div class="countdown-units" aria-hidden="true">
-            <div class="countdown-unit">
-              <span class="countdown-value" data-countdown="days">000</span>
-              <span class="countdown-label">Days</span>
-            </div>
-            <div class="countdown-unit">
-              <span class="countdown-value" data-countdown="hours">00</span>
-              <span class="countdown-label">Hours</span>
-            </div>
-            <div class="countdown-unit">
-              <span class="countdown-value" data-countdown="minutes">00</span>
-              <span class="countdown-label">Minutes</span>
-            </div>
-            <div class="countdown-unit">
-              <span class="countdown-value" data-countdown="seconds">00</span>
-              <span class="countdown-label">Seconds</span>
-            </div>
+        <div class="policy-top">
+          <div class="policy-intro">
+            <div class="section-label reveal">Policy Context</div>
+            <h2 class="section-title reveal">
+              Is your school ready to implement
+              <span class="it">NEP 2020 Skill Education?</span>
+            </h2>
           </div>
-          <p class="countdown-status" id="countdown-status">
-            Plan your Composite Skill Lab before the deadline (22nd August 2027)
-          </p>
+          <div
+            class="policy-countdown reveal"
+            id="policy-countdown"
+            role="timer"
+            aria-label="Time remaining until 22 August 2027 at 11:59 PM India Standard Time"
+          >
+            <p class="countdown-kicker">Aug-2027 is closer than you think</p>
+            <div class="countdown-units" aria-hidden="true">
+              <div class="countdown-unit">
+                <span class="countdown-value" data-countdown="days">000</span>
+                <span class="countdown-label">Days</span>
+              </div>
+              <div class="countdown-unit">
+                <span class="countdown-value" data-countdown="hours">00</span>
+                <span class="countdown-label">Hours</span>
+              </div>
+              <div class="countdown-unit">
+                <span class="countdown-value" data-countdown="minutes">00</span>
+                <span class="countdown-label">Minutes</span>
+              </div>
+              <div class="countdown-unit">
+                <span class="countdown-value" data-countdown="seconds">00</span>
+                <span class="countdown-label">Seconds</span>
+              </div>
+            </div>
+            <p class="countdown-status" id="countdown-status">
+              Plan your Composite Skill Lab before the deadline (22nd August 2027)
+            </p>
+          </div>
         </div>
-        <p class="section-desc reveal">
-          Here's what is changing—and what it means for your school.
-        </p>
 
         <div class="policy-content">
-          <div class="circular-cards reveal">
-            <div class="circular-card">
-              <div class="tag">NEP 2020 — Mandate</div>
-              <h4>110 Hours of Skill Education Required</h4>
-              <p>
-                Grades 6–10 require 110 annual skill-education hours with
-                structured timetabling.
-              </p>
-            </div>
-            <div class="circular-card">
-              <div class="tag">NCF 2023 — Framework</div>
-              <h4>Structured Skill Education Starts from Grade 6</h4>
-              <p>
-                The framework includes Kaushal Bodh (6–8) and Kaushal Vikas
-                (9–10).
-              </p>
-            </div>
-            <div class="circular-card">
-              <div class="tag">CBSE Circular — Affiliation</div>
-              <h4>Now Part of CBSE Evaluation</h4>
-              <p>
-                Affiliation and inspections now assess schools’ skill-education
-                implementation.
-              </p>
-            </div>
-            <div class="circular-card">
-              <div class="tag">Classes 11–12 — Internship</div>
-              <h4>Per NEP2020, Internship Becomes Essential (11–12)</h4>
-              <p>
-                Internships connect classroom learning with real-world
-                experience.
-              </p>
-            </div>
+          <div class="policy-updates reveal">
+            <p class="section-desc">
+              Here's what is changing—and what it means for your school.
+            </p>
+            <ol class="policy-timeline">
+              <li>
+                <div class="policy-step policy-step--static">
+                  <span class="policy-step-icon policy-step-icon--document" aria-hidden="true"><svg viewBox="0 0 256 256" focusable="false"><use href="#policy-icon-document"></use></svg></span>
+                  <span class="policy-step-year">NEP 2020</span>
+                  <span class="policy-step-kind">Mandate</span>
+                  <span class="policy-step-title">110 Hours of Skill Education Required</span>
+                  <span class="policy-step-text">
+                    Grades 6–10 require 110 annual skill-education hours with
+                    structured timetabling.
+                  </span>
+                </div>
+              </li>
+              <li>
+                <div class="policy-step policy-step--static">
+                  <span class="policy-step-icon policy-step-icon--framework" aria-hidden="true"><svg viewBox="0 0 256 256" focusable="false"><use href="#policy-icon-framework"></use></svg></span>
+                  <span class="policy-step-year">NCF 2023</span>
+                  <span class="policy-step-kind">Framework</span>
+                  <span class="policy-step-title">Structured Skill Education Starts from Grade 6</span>
+                  <span class="policy-step-text">
+                    The framework includes Kaushal Bodh (6–8) and Kaushal Vikas
+                    (9–10).
+                  </span>
+                </div>
+              </li>
+              <li>
+                <div class="policy-step policy-step--static">
+                  <span class="policy-step-icon policy-step-icon--institution" aria-hidden="true"><svg viewBox="0 0 256 256" focusable="false"><use href="#policy-icon-institution"></use></svg></span>
+                  <span class="policy-step-year">CBSE Circular</span>
+                  <span class="policy-step-kind">Affiliation</span>
+                  <span class="policy-step-title">Now Part of CBSE Evaluation</span>
+                  <span class="policy-step-text">
+                    Affiliation and inspections now assess schools’ skill-education
+                    implementation.
+                  </span>
+                </div>
+              </li>
+              <li>
+                <div class="policy-step policy-step--static">
+                  <span class="policy-step-icon policy-step-icon--briefcase" aria-hidden="true"><svg viewBox="0 0 256 256" focusable="false"><use href="#policy-icon-briefcase"></use></svg></span>
+                  <span class="policy-step-year">Classes 11–12</span>
+                  <span class="policy-step-kind">Internship</span>
+                  <span class="policy-step-title">Per NEP2020, Internship Becomes Essential (11–12)</span>
+                  <span class="policy-step-text">
+                    Internships connect classroom learning with real-world
+                    experience.
+                  </span>
+                </div>
+              </li>
+            </ol>
           </div>
           <div class="what-it-means reveal">
             <h3>What This Means for Your School</h3>
@@ -446,20 +533,20 @@
             </ul>
             <p
               style="
-                margin-top: 20px;
+                margin-top: 12px;
                 font-size: 0.9rem;
                 color: rgba(255, 255, 255, 0.75);
                 font-style: italic;
                 border-top: 1px solid rgba(255, 255, 255, 0.2);
-                padding-top: 16px;
+                padding-top: 12px;
               "
             >
               Most schools understand the policy. The real challenge is
               implementation.
             </p>
-            <div style="margin-top: 24px;">
+            <div style="margin-top: 16px;">
               <a href="#register" class="btn-primary" style="display: inline-flex;" data-responsive-register-cta>
-                Talk to Lend A Hand India about Implementation
+                Talk to LAHI about implementation
                 <svg class="direction-icon up-right-arrow-icon" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><use href="#direction-arrow-up-right"></use></svg>
               </a>
             </div>
@@ -468,430 +555,137 @@
       </div>
     </section>
 
-    <!-- PROGRAMMES -->
+    <!-- WHAT WE OFFER (formerly "What We Implement") -->
     <section id="programmes">
       <div class="section-inner">
-        <div class="section-label reveal">What We Implement</div>
+        <div class="section-label reveal">Our Programmes</div>
         <h2 class="section-title reveal">
-          Programmes <span class="it">for Every Grade</span>
+          What <span class="it">We Offer</span>
         </h2>
         <p class="section-desc reveal">
-          Lend A Hand India's programmes are directly aligned to the NCF 2023 framework —
-          designed to be delivered within your existing school structure with
-          dedicated teacher support.
+          Our offerings include Multiskill education, Kaushal Bodh and Kaushal
+          Vikas, delivered through structured teacher training and Composite
+          Skill Lab (CSL) support.
         </p>
 
         <div class="programmes-grid">
-          <!-- Kaushal Bodh Card -->
-          <article class="programme-card reveal">
+          <!-- Composite Skill Lab Setup Card -->
+          <article class="programme-card reveal" id="offer-csl">
             <div class="programme-card-img">
               <img
-                src="./assets/p9.jpg"
-                alt="Students learning gardening and nursery skills at Karigar"
-              />
+                src="./assets/students-composite-skill-lab-experiment.webp"
+                alt="Students in masks and gloves carrying out a hands-on experiment in a Composite Skill Lab" width="800" height="533" loading="lazy" decoding="async" />
             </div>
             <div class="programme-header">
-              <div class="programme-grade">Grades 6–8</div>
-              <h3>Kaushal Bodh</h3>
-              <div class="hindi">Kaushal Bodh — Awareness Through Skill</div>
+              <h3>Composite Skill Lab Setup for Schools</h3>
             </div>
-            <button class="programme-toggle" id="programme-toggle-kaushal-bodh" type="button" aria-expanded="false" aria-controls="programme-details-kaushal-bodh">
+            <button class="programme-toggle" id="programme-toggle-csl" type="button" aria-expanded="false" aria-controls="programme-details-csl">
               <span>Read more</span><span class="programme-toggle-icon" aria-hidden="true"><svg class="direction-icon toggle-arrow-icon" viewBox="0 0 256 256" focusable="false"><use href="#direction-arrow-down"></use></svg></span>
             </button>
-            <div class="programme-details" id="programme-details-kaushal-bodh" role="region" aria-labelledby="programme-toggle-kaushal-bodh" hidden>
-            <div class="programme-body">
-              <p>
-                An exploratory, hands-on programme that introduces students to the world of work through structured activities across life forms, machines &amp; materials, and human services—building curiosity, practical thinking, and real-life connections.
-              </p>
-              <p>
-                <strong style="font-size: 0.82rem; color: var(--ink)"
-                  >Sample Activity Areas:</strong
-                >
-              </p>
-              <div class="sectors-list">
-                <span class="sector-chip">Gardening</span>
-                <span class="sector-chip">Simple Machines</span>
-                <span class="sector-chip">Basic Circuits</span>
-                <span class="sector-chip">First Aid</span>
-                <span class="sector-chip">Financial Literacy</span>
-              </div>
-              <div
-                style="
-                  margin-top: 20px;
-                  padding-top: 16px;
-                  border-top: 1px solid var(--border);
-                "
-              >
-                <p
-                  style="
-                    font-size: 0.8rem;
-                    font-weight: 700;
-                    color: var(--teal);
-                    text-transform: uppercase;
-                    letter-spacing: 0.08em;
-                    margin-bottom: 10px;
-                  "
-                >
-                  What this means for your school
-                </p>
-                <ul
-                  style="
-                    list-style: none;
-                    display: flex;
-                    flex-direction: column;
-                    gap: 6px;
-                  "
-                >
-                  <li
-                    style="
-                      font-size: 0.85rem;
-                      color: var(--muted);
-                      padding-left: 14px;
-                      position: relative;
-                      line-height: 1.55;
-                    "
-                  >
-                    <span
-                      style="
-                        position: absolute;
-                        left: 0;
-                        color: var(--saffron);
-                        font-weight: 700;
-                      "
-                      >·</span
-                    >
-                    Integrated into timetable
-                  </li>
-                  <li
-                    style="
-                      font-size: 0.85rem;
-                      color: var(--muted);
-                      padding-left: 14px;
-                      position: relative;
-                      line-height: 1.55;
-                    "
-                  >
-                    <span
-                      style="
-                        position: absolute;
-                        left: 0;
-                        color: var(--saffron);
-                        font-weight: 700;
-                      "
-                      >·</span
-                    >
-                    Minimal infrastructure required
-                  </li>
-                  <li
-                    style="
-                      font-size: 0.85rem;
-                      color: var(--muted);
-                      padding-left: 14px;
-                      position: relative;
-                      line-height: 1.55;
-                    "
-                  >
-                    <span
-                      style="
-                        position: absolute;
-                        left: 0;
-                        color: var(--saffron);
-                        font-weight: 700;
-                      "
-                      >·</span
-                    >
-                    Build early exposure + foundational skills
-                  </li>
+            <div class="programme-details" id="programme-details-csl" role="region" aria-labelledby="programme-toggle-csl" hidden>
+              <div class="programme-body">
+                <p class="programme-intro">One toolkit for multiple skill domains.</p>
+                <ul class="programme-benefits">
+                  <li><strong>Sector Selection &amp; Lab Design:</strong> Choose the right sectors, tools and equipment based on your school’s space, students and goals.</li>
+                  <li><strong>Flexible &amp; Phased Setup:</strong> Build a cost-efficient lab that fits your investment and scales with your school’s needs.</li>
+                  <li><strong>Safe &amp; Effective Operations:</strong> Get guidance on safety, storage, lab operations and optimal utilisation.</li>
                 </ul>
+                <div class="programme-school-impact">
+                  <p class="programme-impact-title">What this means for your school</p>
+                  <ul class="programme-benefits">
+                    <li><strong>Cost-Efficient &amp; Scalable Setup:</strong> Optimise investment with a practical lab that grows with your school.</li>
+                  </ul>
+                </div>
               </div>
-            </div>
-            <div class="programme-footer">
-              <span
-                >📚 Supplementary project guides · Teacher guides · Toolkit</span
-              >
-            </div>
             </div>
           </article>
 
-          <!-- Kaushal Vikas Card -->
-          <article class="programme-card reveal">
+          <!-- Teacher Capacity Building Card -->
+          <article class="programme-card reveal" id="offer-teachers">
             <div class="programme-card-img">
               <img
-                src="./assets/p8.jpg"
-                alt="Students learning food processing and baking techniques"
-              />
+                src="./assets/teacher-capacity-building-training.webp"
+                alt="A facilitator demonstrates a hands-on activity to teachers during a capacity building session" width="900" height="600" loading="lazy" decoding="async" />
             </div>
             <div class="programme-header">
-              <div class="programme-grade">Grades 9–10</div>
-              <h3>Kaushal Vikas</h3>
-              <div class="hindi">Kaushal Vikas — Skill Development</div>
+              <h3>Teacher Capacity<br />Building</h3>
             </div>
-            <button class="programme-toggle" id="programme-toggle-kaushal-vikas" type="button" aria-expanded="false" aria-controls="programme-details-kaushal-vikas">
+            <button class="programme-toggle" id="programme-toggle-teachers" type="button" aria-expanded="false" aria-controls="programme-details-teachers">
               <span>Read more</span><span class="programme-toggle-icon" aria-hidden="true"><svg class="direction-icon toggle-arrow-icon" viewBox="0 0 256 256" focusable="false"><use href="#direction-arrow-down"></use></svg></span>
             </button>
-            <div class="programme-details" id="programme-details-kaushal-vikas" role="region" aria-labelledby="programme-toggle-kaushal-vikas" hidden>
-            <div class="programme-body">
-              <p>
-                Multi-sector skill education aligned to NSQF Level 1–2, introducing students to real-world vocational pathways. Each grade covers three sector modules, delivered through structured, hands-on learning using NCERT's curriculum and teaching-learning materials.
-              </p>
-              <p>
-                <strong style="font-size: 0.82rem; color: var(--ink)"
-                  >Indicative sectors:</strong
-                >
-              </p>
-              <div class="sectors-list" style="margin-bottom: 12px">
-                <span class="sector-chip">Agriculture</span>
-                <span class="sector-chip">Construction</span>
-                <span class="sector-chip">Apparel</span>
-                <span class="sector-chip">Healthcare</span>
-                <span class="sector-chip">Tourism</span>
-                <span class="sector-chip">Gardening</span>
-              </div>
-              <div
-                style="
-                  margin-top: 20px;
-                  padding-top: 16px;
-                  border-top: 1px solid var(--border);
-                "
-              >
-                <p
-                  style="
-                    font-size: 0.8rem;
-                    font-weight: 700;
-                    color: var(--teal);
-                    text-transform: uppercase;
-                    letter-spacing: 0.08em;
-                    margin-bottom: 10px;
-                  "
-                >
-                  What this means for your school
-                </p>
-                <ul
-                  style="
-                    list-style: none;
-                    display: flex;
-                    flex-direction: column;
-                    gap: 6px;
-                  "
-                >
-                  <li
-                    style="
-                      font-size: 0.85rem;
-                      color: var(--muted);
-                      padding-left: 14px;
-                      position: relative;
-                      line-height: 1.55;
-                    "
-                  >
-                    <span
-                      style="
-                        position: absolute;
-                        left: 0;
-                        color: var(--saffron);
-                        font-weight: 700;
-                      "
-                      >·</span
-                    >
-                    Structured modules aligned to NSQF levels and CBSE
-                    expectations
-                  </li>
-                  <li
-                    style="
-                      font-size: 0.85rem;
-                      color: var(--muted);
-                      padding-left: 14px;
-                      position: relative;
-                      line-height: 1.55;
-                    "
-                  >
-                    <span
-                      style="
-                        position: absolute;
-                        left: 0;
-                        color: var(--saffron);
-                        font-weight: 700;
-                      "
-                      >·</span
-                    >
-                    Delivered by trained in-school teachers
-                  </li>
-                  <li
-                    style="
-                      font-size: 0.85rem;
-                      color: var(--muted);
-                      padding-left: 14px;
-                      position: relative;
-                      line-height: 1.55;
-                    "
-                  >
-                    <span
-                      style="
-                        position: absolute;
-                        left: 0;
-                        color: var(--saffron);
-                        font-weight: 700;
-                      "
-                      >·</span
-                    >
-                    Requires a composite skill lab (CSL)
-                  </li>
-                  <li
-                    style="
-                      font-size: 0.85rem;
-                      color: var(--muted);
-                      padding-left: 14px;
-                      position: relative;
-                      line-height: 1.55;
-                    "
-                  >
-                    <span
-                      style="
-                        position: absolute;
-                        left: 0;
-                        color: var(--saffron);
-                        font-weight: 700;
-                      "
-                      >·</span
-                    >
-                    Enables clear, assessable implementation
-                  </li>
+            <div class="programme-details" id="programme-details-teachers" role="region" aria-labelledby="programme-toggle-teachers" hidden>
+              <div class="programme-body">
+                <p class="programme-intro">Practical training that builds teacher confidence to deliver hands-on, experiential skill education.</p>
+                <ul class="programme-benefits">
+                  <li>Delivered by certified facilitators with practical expertise.</li>
+                  <li><strong>Hands-On Training:</strong> Training across vocational domains through Kaushal Bodh and Kaushal Vikas, with live demonstrations and practice sessions.</li>
+                  <li><strong>Practical Tools &amp; Resources:</strong> Ready-to-use lesson plans, assessment rubrics and other teaching-learning materials (TLM).</li>
                 </ul>
               </div>
-            </div>
             </div>
           </article>
 
-          <!-- Internship Card -->
-          <article class="programme-card reveal">
+          <!-- Implementation & Monitoring Card -->
+          <article class="programme-card reveal" id="offer-implementation">
             <div class="programme-card-img">
               <img
-                src="./assets/p13.jpeg"
-                alt="Students showcasing mechatronics and electronics project"
-              />
+                src="./assets/student-intern-poultry-farm.webp"
+                alt="A student intern feeding hens at a poultry farm during her internship" width="900" height="405" loading="lazy" decoding="async" />
             </div>
             <div class="programme-header">
-              <div class="programme-grade">Grades 11–12</div>
-              <h3>Internship & Pathways</h3>
-              <div class="hindi">Work-Based Learning & Career Exposure</div>
+              <h3>Skill Education Implementation &amp; Monitoring</h3>
             </div>
-            <button class="programme-toggle" id="programme-toggle-internship" type="button" aria-expanded="false" aria-controls="programme-details-internship">
+            <button class="programme-toggle" id="programme-toggle-implementation" type="button" aria-expanded="false" aria-controls="programme-details-implementation">
               <span>Read more</span><span class="programme-toggle-icon" aria-hidden="true"><svg class="direction-icon toggle-arrow-icon" viewBox="0 0 256 256" focusable="false"><use href="#direction-arrow-down"></use></svg></span>
             </button>
-            <div class="programme-details" id="programme-details-internship" role="region" aria-labelledby="programme-toggle-internship" hidden>
-            <div class="programme-body">
-              <p>
-                A structured internship programme for Grades 11–12 that enables students to experience the world of work and bridge the gap between school and careers.
-              </p>
-              <p>
-                Internships are facilitated with local micro, small, and medium enterprises (MSMEs), ensuring accessible, real-world exposure aligned to student interests and local opportunities.
-              </p>
-              <p>
-                <strong style="font-size: 0.82rem; color: var(--ink)"
-                  >Key Components:</strong
-                >
-              </p>
-              <div class="sectors-list">
-                <span class="sector-chip">Structured Internships</span>
-                <span class="sector-chip">Pathways App Demo</span>
-                <span class="sector-chip">Career Mapping</span>
-                <span class="sector-chip">Industry Connect</span>
-                <span class="sector-chip">Implementation Playbook</span>
-              </div>
-              <div
-                style="
-                  margin-top: 20px;
-                  padding-top: 16px;
-                  border-top: 1px solid var(--border);
-                "
-              >
-                <p
-                  style="
-                    font-size: 0.8rem;
-                    font-weight: 700;
-                    color: var(--teal);
-                    text-transform: uppercase;
-                    letter-spacing: 0.08em;
-                    margin-bottom: 10px;
-                  "
-                >
-                  What this means for your school
-                </p>
-                <ul
-                  style="
-                    list-style: none;
-                    display: flex;
-                    flex-direction: column;
-                    gap: 6px;
-                  "
-                >
-                  <li
-                    style="
-                      font-size: 0.85rem;
-                      color: var(--muted);
-                      padding-left: 14px;
-                      position: relative;
-                      line-height: 1.55;
-                    "
-                  >
-                    <span style="position:absolute;left:0;color:var(--saffron);font-weight:700;">·</span>
-                    Clear pathway to implement NEP-aligned internships (Grades 11–12)
-                  </li>
-                  <li
-                    style="
-                      font-size: 0.85rem;
-                      color: var(--muted);
-                      padding-left: 14px;
-                      position: relative;
-                      line-height: 1.55;
-                    "
-                  >
-                    <span style="position:absolute;left:0;color:var(--saffron);font-weight:700;">·</span>
-                    Access to Lend A Hand India's proven model and industry network
-                  </li>
-                  <li
-                    style="
-                      font-size: 0.85rem;
-                      color: var(--muted);
-                      padding-left: 14px;
-                      position: relative;
-                      line-height: 1.55;
-                    "
-                  >
-                    <span style="position:absolute;left:0;color:var(--saffron);font-weight:700;">·</span>
-                    Real workplace exposure with reduced setup and management effort
-                  </li>
+            <div class="programme-details" id="programme-details-implementation" role="region" aria-labelledby="programme-toggle-implementation" hidden>
+              <div class="programme-body">
+                <p class="programme-intro">Ongoing support for vocational education implementation in schools to ensure quality, consistency and continuous improvement.</p>
+                <p class="programme-impact-title">1. Kaushal Saathi App</p>
+                <ul class="programme-benefits">
+                  <li><strong>Plan Smarter:</strong> Generate activity-based lesson plans and timetables in minutes.</li>
+                  <li><strong>Teach Effectively:</strong> Access AI-powered guidance, projects and ready-to-use classroom resources.</li>
+                  <li><strong>Monitor &amp; Improve:</strong> Support classroom implementation through Teach Mode and continuously improve teaching practices.</li>
                 </ul>
+                <div class="programme-school-impact">
+                  <p class="programme-impact-title">2. Teacher Community &amp; Continuous Learning</p>
+                  <ul class="programme-benefits">
+                    <li><strong>Peer Learning Community:</strong> Connect trained teachers on one platform to share experiences, challenges and best practices for continuous improvement to strengthen skill education delivery.</li>
+                  </ul>
+                </div>
+                <div class="programme-school-impact">
+                  <p class="programme-impact-title">3. Ongoing Mentoring &amp; Implementation Support</p>
+                  <ul class="programme-benefits">
+                    <li><strong>Ongoing Implementation Support:</strong> Practical advice on assessments, industry exposure, internships and guest sessions.</li>
+                    <li><strong>Quality &amp; CBSE Readiness:</strong> Support with documentation, compliance and sustainable programme implementation.</li>
+                  </ul>
+                </div>
               </div>
-            </div>
-            <div class="programme-footer">
-              <span>🔗 Linked to Kaarigar's network of industry &amp; alumni, internship playbook and platform</span>
-            </div>
             </div>
           </article>
 
           <!-- Karigar School of Applied Learning Card -->
-          <article class="programme-card reveal">
+          <article class="programme-card reveal" id="offer-karigar">
             <div class="programme-card-img">
               <img
-                src="./assets/p12.jpg"
-                alt="Student developing woodworking skills through hands-on learning at Karigar"
-              />
+                src="./assets/student-woodworking-karigar-lab.webp"
+                alt="A student wearing safety goggles and gloves saws a piece of wood in the woodworking lab at Karigar School of Applied Learning"
+                width="900" height="601" loading="lazy" decoding="async" />
             </div>
             <div class="programme-header">
-              <!-- <div class="programme-grade"></div> -->
-              <h3>Karigar School of Applied Learning</h3>
-              <div class="hindi">Bringing Skill Education to Life</div>
+              <h3>Experience Skill Education in Action at Karigar</h3>
             </div>
             <button class="programme-toggle" id="programme-toggle-karigar" type="button" aria-expanded="false" aria-controls="programme-details-karigar">
               <span>Read more</span><span class="programme-toggle-icon" aria-hidden="true"><svg class="direction-icon toggle-arrow-icon" viewBox="0 0 256 256" focusable="false"><use href="#direction-arrow-down"></use></svg></span>
             </button>
             <div class="programme-details" id="programme-details-karigar" role="region" aria-labelledby="programme-toggle-karigar" hidden>
               <div class="programme-body">
+                <p class="programme-intro">Karigar School of Applied Learning — Recognised by CBSE as an Institution of Eminence</p>
                 <p>
-                  An experiential learning programme that enables schools to witness how NEP-aligned skill education is implemented through hands-on learning, industry-inspired labs, and practical vocational experiences—making skill education engaging, relevant, and future-ready.
+                  An experiential learning destination where schools explore NEP 2020 and NCF 2023-aligned skill education through hands-on activities, industry-inspired labs, and practical vocational experiences.
                 </p>
                 <p>
-                  <strong style="font-size: 0.82rem; color: var(--ink)">Sample Activity Areas:</strong>
+                  <strong style="font-size: 0.82rem; color: var(--ink)">Explore Multiple Skill Sectors:</strong>
                 </p>
                 <div class="sectors-list">
                   <span class="sector-chip">Woodworking</span>
@@ -903,43 +697,32 @@
                   <span class="sector-chip">Gardening</span>
                   <span class="sector-chip">Healthcare</span>
                 </div>
-                <div class="programme-school-impact">
-                  <p class="programme-impact-title">What this means for your school</p>
-                  <ul class="programme-benefits">
-                    <li>Experience NEP 2020 &amp; NCF 2023 skill education in practice</li>
-                    <li>Gain exposure to multiple vocational sectors</li>
-                    <li>Inspire students and educators through hands-on learning</li>
-                    <li>Understand the connection between academics and real-world skills</li>
-                    <li>Support career awareness and practical skill development</li>
-                  </ul>
-                </div>
+                <p class="programme-tour-link"><a class="programme-footer-link" href="https://www.youtube.com/watch?v=hZq72CPGl8s" target="_blank" rel="noopener">▶ Watch the Karigar Virtual Tour<span class="visually-hidden"> (opens YouTube in a new tab)</span></a></p>
               </div>
             </div>
           </article>
 
           <!-- Skills on Wheels Card -->
-          <article class="programme-card reveal">
+          <article class="programme-card reveal" id="offer-sow">
             <div class="programme-card-img">
               <img
-                src="./assets/p7.jpg"
-                alt="Students taking part in a practical Skills on Wheels activity"
-              />
+                src="./assets/skills-on-wheels-session.webp"
+                alt="A Skills on Wheels trainer leads a session for students seated in front of the mobile skill lab" width="900" height="600" loading="lazy" decoding="async" />
             </div>
             <div class="programme-header">
-              <!-- <div class="programme-grade"></div> -->
-              <h3>Skills on Wheels</h3>
-              <div class="hindi">Bringing Skills to Every School</div>
+              <h3>Experience Skill Education at Your Doorstep: Skills on Wheels (SOW)</h3>
             </div>
             <button class="programme-toggle" id="programme-toggle-skills-on-wheels" type="button" aria-expanded="false" aria-controls="programme-details-skills-on-wheels">
               <span>Read more</span><span class="programme-toggle-icon" aria-hidden="true"><svg class="direction-icon toggle-arrow-icon" viewBox="0 0 256 256" focusable="false"><use href="#direction-arrow-down"></use></svg></span>
             </button>
             <div class="programme-details" id="programme-details-skills-on-wheels" role="region" aria-labelledby="programme-toggle-skills-on-wheels" hidden>
               <div class="programme-body">
+                <p class="programme-intro">Skill Education at Your Doorstep</p>
                 <p>
-                  A travelling, experiential learning programme that introduces students to the world of work through hands-on activities across multiple vocational sectors—making skill education accessible, engaging, and relevant, regardless of school infrastructure.
+                  A travelling experiential learning programme that brings hands-on skill education to schools, introducing students to diverse vocational sectors and career pathways—without requiring dedicated school infrastructure.
                 </p>
                 <p>
-                  <strong style="font-size: 0.82rem; color: var(--ink)">Sample Activity Areas:</strong>
+                  <strong style="font-size: 0.82rem; color: var(--ink)">Explore Multiple Skill Sectors:</strong>
                 </p>
                 <div class="sectors-list">
                   <span class="sector-chip">Agriculture</span>
@@ -952,15 +735,7 @@
                   <span class="sector-chip">Fashion</span>
                   <span class="sector-chip">Automobile</span>
                 </div>
-                <div class="programme-school-impact">
-                  <p class="programme-impact-title">What this means for your school</p>
-                  <ul class="programme-benefits">
-                    <li>Skill education at your doorstep</li>
-                    <li>Learn from trained practitioners</li>
-                    <li>Explore skills and career pathways</li>
-                    <li>NEP 2020 &amp; NCF 2023-aligned learning</li>
-                  </ul>
-                </div>
+                <p class="programme-tour-link"><a class="programme-footer-link" href="https://www.youtube.com/watch?v=2PyL_oxm9Ho" target="_blank" rel="noopener">▶ Watch Skills on Wheels in action<span class="visually-hidden"> (opens YouTube in a new tab)</span></a></p>
               </div>
             </div>
           </article>
@@ -968,264 +743,66 @@
       </div>
     </section>
 
-    <!-- WHAT LAHI PROVIDES -->
-    <section id="provides">
+    <!-- TESTIMONIALS (hidden for now — remove the comment markers to restore)
+    <section id="testimonials" class="testimonials-section" aria-labelledby="testimonials-title">
       <div class="section-inner">
-        <div class="section-label reveal">Our Support Model</div>
-        <h2 class="section-title reveal">
-          How <span class="it">LAHI supports </span> Schools to implement Skill Education.
+        <div class="section-label reveal">Testimonials</div>
+        <h2 class="section-title reveal" id="testimonials-title">
+          Real experiences. <span class="it">Real perspectives.</span>
         </h2>
         <p class="section-desc reveal">
-          We function as an embedded partner — not a vendor. Every component
-          below is designed to build your school's internal capacity for
-          long-term, self-sustained skill education delivery.
+          Hear from the educators and school leaders working towards better skill education.
         </p>
-        <div class="provides-grid">
-          <!-- Card 1: Composite Skill Lab (moved upfront) -->
-          <div class="provide-card provide-card-with-img reveal">
-            <div class="provide-content">
-              <div class="provide-heading">
-                <div class="icon">🧰</div>
-                <h3>Composite Skill Lab (One Lab, Multiple Sectors)</h3>
-              </div>
-              <p>
-                A single toolkit enabling delivery across multiple vocational
-                domains.
-              </p>
-              <ul>
-                <li>
-                  Right Sectors, Right Lab Design
-                  Select relevant skill sectors and design a lab suited to your
-                  school’s space, students and goals.
-                </li>
-                <li>
-                  Curated Tools &amp; Equipment
-                  Get the right tools, equipment and resources—without the
-                  complexity of figuring it out yourself.
-                </li>
-                <li>
-                  Phased &amp; Flexible Implementation
-                  Start with what works for your school and scale the lab
-                  progressively as your needs grow.
-                </li>
-                <li>
-                  Safe &amp; Ready-to-Operate Labs
-                  Guidance on safety protocols, lab operations, storage and
-                  effective utilisation.
-                </li>
-              </ul>
-              <div
-                style="
-                  margin-top: 16px;
-                  padding-top: 14px;
-                  border-top: 1px solid var(--border);
-                "
-              >
-                <p
-                  style="
-                    font-size: 0.78rem;
-                    font-weight: 700;
-                    color: var(--teal);
-                    text-transform: uppercase;
-                    letter-spacing: 0.08em;
-                    margin-bottom: 8px;
-                  "
-                >
-                  For your school
-                </p>
-                <ul>
-                  <li>
-                    Cost-Efficient &amp; Scalable Setup
-                    Build a practical skill lab that optimises your investment
-                    and can evolve with your school.
-                  </li>
-                </ul>
-              </div>
-            </div>
-          </div>
 
-          <!-- Card 2: Teacher Training -->
-          <div class="provide-card reveal">
-            <div class="provide-heading">
-              <div class="icon">🎓</div>
-              <h3>Teacher Capacity Building (Not One-Time Training)</h3>
-            </div>
-            <p>
-              A practical training programme that equips teachers to confidently
-              deliver skill education through hands-on, experiential learning.
-            </p>
-            <ul>
-              <li>
-                Hands-on training across multiple vocational domains (Kaushal
-                Bodh and Kaushal Vikas)
-              </li>
-              <li>
-                Live demonstrations, practice sessions, lesson plans and
-                assessment rubrics
-              </li>
-              <li>
-                Delivered by certified facilitators with practical expertise
-              </li>
-              <li>
-                Ongoing mentoring and implementation support to help teachers
-                apply learning in the classroom
-              </li>
-            </ul>
-            <div
-              style="
-                margin-top: 16px;
-                padding-top: 14px;
-                border-top: 1px solid var(--border);
-              "
-            >
-              <p
-                style="
-                  font-size: 0.78rem;
-                  font-weight: 700;
-                  color: var(--teal);
-                  text-transform: uppercase;
-                  letter-spacing: 0.08em;
-                  margin-bottom: 8px;
-                "
-              >
-                For your school
-              </p>
-              <ul>
-                <li>
-                  Teachers gain the confidence and skills to deliver vocational
-                  education
-                </li>
-                <li>
-                  Ready-to-use resources make classroom implementation easier
-                </li>
-              </ul>
-            </div>
-          </div>
-
-          <!-- Card 3: Get a Headstart to Implementation -->
-          <!-- <div class="provide-card provide-card-with-img reveal">
-            <div class="provide-content">
-              <div class="icon">🚀</div>
-              <h3>Get a Headstart to Implementation</h3>
-              <p>
-                The curriculum is already defined by CBSE/NCERT. Lend A Hand India helps you get started with supplementary resources, contextualised projects, and early implementation support.
-              </p>
-              <ul>
-                <li>Supplementary materials for Grades 6–10</li>
-                <li>Hands-on, classroom-ready projects</li>
-                <li>Skills on Wheels (mobile lab) for early rollout</li>
-              </ul>
-              <div
-                style="
-                  margin-top: 16px;
-                  padding-top: 14px;
-                  border-top: 1px solid var(--border);
-                "
-              >
-                <p
-                  style="
-                    font-size: 0.78rem;
-                    font-weight: 700;
-                    color: var(--teal);
-                    text-transform: uppercase;
-                    letter-spacing: 0.08em;
-                    margin-bottom: 8px;
-                  "
-                >
-                  For your school
-                </p>
-                <ul>
-                  <li>Start quickly—without waiting for full lab setup</li>
-                  <li>Strengthen classroom delivery with practical resources</li>
-                  <li>Transition smoothly to full implementation</li>
-                </ul>
-              </div>
-            </div>
-          </div> -->
-
-          <!-- Card 4: Monitoring -->
-          <div class="provide-card reveal">
-            <div class="provide-heading">
-              <div class="icon">🔍</div>
-              <h3>Ongoing Support &amp; Implementation Monitoring</h3>
-            </div>
-            <p>
-              Continuous guidance to help schools implement skill education
-              effectively, sustain quality, and address challenges along the
-              way.
-            </p>
-            <ul>
-              <li>
-                Classroom observations and focused teacher mentoring to improve
-                day-to-day delivery.
-              </li>
-              <li>
-                Remote guidance and practical implementation advice whenever
-                schools need support.
-              </li>
-              <li>
-                Support with assessments, industry exposure, internships and
-                engaging guest sessions.
-              </li>
-              <li>
-                Guidance for CBSE readiness, documentation and consistent
-                programme implementation.
-              </li>
-            </ul>
-            <div
-              style="
-                margin-top: 16px;
-                padding-top: 14px;
-                border-top: 1px solid var(--border);
-              "
-            >
-              <p
-                style="
-                  font-size: 0.78rem;
-                  font-weight: 700;
-                  color: var(--teal);
-                  text-transform: uppercase;
-                  letter-spacing: 0.08em;
-                  margin-bottom: 8px;
-                "
-              >
-                For your school
-              </p>
-              <ul>
-                <li>
-                  Teachers receive continuous guidance and mentoring
-                  throughout classroom implementation.
-                </li>
-                <li>
-                  Build a sustainable, quality-driven skill education programme
-                  that improves over time.
-                </li>
-              </ul>
-            </div>
+        <div class="testimonials reveal" data-testimonials>
+          <ul class="testimonial-track" tabindex="0" aria-label="Testimonials from school leaders">
+            <li class="testimonial-card">
+              <figure>
+                <span class="testimonial-mark" aria-hidden="true">&ldquo;</span>
+                <blockquote>
+                  <p>The exposure helped us see how practical learning can become part of everyday classroom experiences.</p>
+                </blockquote>
+                <figcaption class="testimonial-author">
+                  <span class="testimonial-avatar" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.75" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4.75 19.5c1.2-3.3 4-5 7.25-5s6.05 1.7 7.25 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                  </span>
+                  <span class="testimonial-role">School Principal</span>
+                </figcaption>
+              </figure>
+            </li>
+            <li class="testimonial-card">
+              <figure>
+                <span class="testimonial-mark" aria-hidden="true">&ldquo;</span>
+                <blockquote>
+                  <p>The approach gave our teachers a clearer understanding of how students can learn through hands-on activities.</p>
+                </blockquote>
+                <figcaption class="testimonial-author">
+                  <span class="testimonial-avatar" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.75" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4.75 19.5c1.2-3.3 4-5 7.25-5s6.05 1.7 7.25 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                  </span>
+                  <span class="testimonial-role">School Principal</span>
+                </figcaption>
+              </figure>
+            </li>
+          </ul>
+          <div class="testimonial-controls" hidden>
+            <button class="testimonial-btn" type="button" data-dir="-1" aria-label="Previous testimonial">
+              <svg viewBox="0 0 256 256" aria-hidden="true" focusable="false"><use href="#direction-caret-left"></use></svg>
+            </button>
+            <button class="testimonial-btn" type="button" data-dir="1" aria-label="Next testimonial">
+              <svg viewBox="0 0 256 256" aria-hidden="true" focusable="false"><use href="#direction-caret-right"></use></svg>
+            </button>
           </div>
         </div>
-        <p
-          class="reveal"
-          style="
-            margin-top: 32px;
-            font-size: 0.95rem;
-            color: var(--muted);
-            font-style: italic;
-            line-height: 1.7;
-            text-align: center;
-          "
-        >
-          As schools navigate skill education and NCF implementation, Lend A Hand India
-          provides structured, end-to-end support.
-        </p>
       </div>
     </section>
+    -->
 
     <!-- COMPARISON TABLE -->
     <section id="comparison" style="background: var(--cream)">
       <div class="section-inner">
         <h2 class="section-title reveal">
-          Why Schools Choose <span class="it">LAHI</span>
+          Why Schools Choose <span class="it">Lend A Hand India</span>
         </h2>
         <p class="section-desc reveal">
           Here is how a structured Lend A Hand India partnership differs from the typical
@@ -1437,28 +1014,33 @@
             </p>
 
             <ul class="tg-features">
-              <li><span class="tg-check">✓</span> Explore timetable options</li>
-              <li><span class="tg-check">✓</span> Test multiple configurations</li>
-              <li><span class="tg-check">✓</span> Align with CBSE recommendations</li>
-              <li><span class="tg-check">✓</span> Reduce implementation challenges</li>
+              <li>
+                <span class="tg-feature-icon"><img src="./assets/icons/tt-explore-schedules.svg" alt="" width="28" height="28" /></span>
+                <span class="tg-feature-label">Explore schedules</span>
+              </li>
+              <li>
+                <span class="tg-feature-icon"><img src="./assets/icons/tt-test-options.svg" alt="" width="28" height="28" /></span>
+                <span class="tg-feature-label">Test options</span>
+              </li>
+              <li>
+                <span class="tg-feature-icon"><img src="./assets/icons/tt-cbse-guidance.svg" alt="" width="28" height="28" /></span>
+                <span class="tg-feature-label">Plan with CBSE guidance</span>
+              </li>
             </ul>
 
-            <button class="btn-primary tg-launch-btn" onclick="openTimetableModal()">
-              🗓️ Launch Timetable Generator
+            <button class="btn-primary tg-launch-btn" type="button" onclick="openTimetableModal()">
+              <img class="tg-launch-icon" src="./assets/icons/tt-launch-calendar.svg" alt="" width="22" height="22" />
+              <span class="tg-launch-text">Launch Timetable Generator</span>
+              <svg class="tg-launch-arrow" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><use href="#direction-arrow-right"></use></svg>
             </button>
           </div>
 
           <!-- Right: preview graphic -->
           <div class="tg-card-right" aria-hidden="true">
-            <div class="tg-preview-wrap">
-              <div class="tg-preview-bar tg-bar-skill">Skill Education</div>
-              <div class="tg-preview-bar tg-bar-math">Mathematics</div>
-              <div class="tg-preview-bar tg-bar-sci">Science</div>
-              <div class="tg-preview-bar tg-bar-skill tg-bar-sm">Skill Ed</div>
-              <div class="tg-preview-bar tg-bar-lang">Language R1</div>
-              <div class="tg-preview-bar tg-bar-sst">Social Science</div>
-              <div class="tg-preview-label">Sample Generated Timetable</div>
-            </div>
+            <figure class="tg-preview">
+              <img src="./assets/timetable-sample.svg" alt="" width="774" height="506" loading="lazy" decoding="async" />
+              <figcaption class="tg-preview-label">Sample Generated Timetable</figcaption>
+            </figure>
           </div>
         </div>
       </div>
@@ -1751,7 +1333,14 @@
           </div>
           <div class="faq-cat-row">
             <div class="faq-cats" id="faq-cats" role="tablist" aria-label="FAQ categories">
+              <!-- FAQ-CATS:START -->
+              <button class="faq-cat" data-cat="All" role="tab" aria-controls="faq-list" aria-selected="false">All</button>
+              <button class="faq-cat" data-cat="Policy" role="tab" aria-controls="faq-list" aria-selected="false">Policy</button>
+              <button class="faq-cat" data-cat="Timetable" role="tab" aria-controls="faq-list" aria-selected="false">Timetable</button>
               <button class="faq-cat active" data-cat="Skill Labs" role="tab" aria-controls="faq-list" aria-selected="true">Skill Labs</button>
+              <button class="faq-cat" data-cat="Teacher Training" role="tab" aria-controls="faq-list" aria-selected="false">Teacher Training</button>
+              <button class="faq-cat" data-cat="Assessments" role="tab" aria-controls="faq-list" aria-selected="false">Assessments</button>
+              <!-- FAQ-CATS:END -->
             </div>
             <a
               class="faq-download-tab"
@@ -1763,12 +1352,102 @@
           </div>
         </div>
 
-        <!-- FAQ accordion list — NOTE: no 'reveal' class here; content is dynamic -->
+        <!-- FAQ accordion — written into the page by tools/build-faq.py from faq-data.json
+             so crawlers can read every question; script.js only filters/expands it. -->
         <div id="faq-list" class="faq-list" aria-live="polite">
-          <div class="faq-loading" id="faq-loading-spinner">
-            <div class="faq-spinner"></div>
-            <p>Loading FAQs…</p>
+          <!-- FAQ-LIST:START -->
+          <div class="faq-item" id="faq-item-0" data-faq-category="Policy">
+            <button class="faq-q-btn" id="faq-question-0" aria-expanded="false" aria-controls="faq-answer-0"><span class="faq-q-cat-badge">Policy</span><span class="faq-q-text">What is Kaushal Bodh and who must implement it?</span><span class="faq-q-arrow" aria-hidden="true"><svg class="direction-icon toggle-arrow-icon" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><use href="#direction-arrow-down"></use></svg></span></button>
+            <div class="faq-answer" id="faq-answer-0" role="region" aria-labelledby="faq-question-0"><div class="faq-answer-inner">Kaushal Bodh textbooks developed by NCERT for classes VI–VIII have been made mandatory for all CBSE affiliated schools from the academic session 2025–26. The curriculum focuses on developing foundational competencies, fostering dignity of labour, and building awareness of the three forms of work — Work with Life Forms, Work with Machines &amp; Materials, and Work in Human Services — through project-based learning.</div></div>
           </div>
+          <div class="faq-item" id="faq-item-1" data-faq-category="Policy">
+            <button class="faq-q-btn" id="faq-question-1" aria-expanded="false" aria-controls="faq-answer-1"><span class="faq-q-cat-badge">Policy</span><span class="faq-q-text">What is Kaushal Vikas, and when does it begin?</span><span class="faq-q-arrow" aria-hidden="true"><svg class="direction-icon toggle-arrow-icon" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><use href="#direction-arrow-down"></use></svg></span></button>
+            <div class="faq-answer" id="faq-answer-1" role="region" aria-labelledby="faq-question-1"><div class="faq-answer-inner">Kaushal Vikas (CBSE Subject Code 444), developed by NCERT for Class IX, has been made mandatory for all CBSE affiliated schools from the academic session 2026–27 onwards. It introduces learners to work-centered knowledge, skills, and values linked to local contexts and emerging economic opportunities. It replaces fragmented skill electives with a unified, board-assessed subject.</div></div>
+          </div>
+          <div class="faq-item" id="faq-item-2" data-faq-category="Policy">
+            <button class="faq-q-btn" id="faq-question-2" aria-expanded="false" aria-controls="faq-answer-2"><span class="faq-q-cat-badge">Policy</span><span class="faq-q-text">Is Skill Education replacing an existing subject?</span><span class="faq-q-arrow" aria-hidden="true"><svg class="direction-icon toggle-arrow-icon" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><use href="#direction-arrow-down"></use></svg></span></button>
+            <div class="faq-answer" id="faq-answer-2" role="region" aria-labelledby="faq-question-2"><div class="faq-answer-inner">No. Kaushal Bodh (Classes VI–VIII) and Kaushal Vikas (Class IX) are standalone mandatory skill subjects. They are not a replacement of any existing subject. Schools should plan time allocation separately for these subjects.</div></div>
+          </div>
+          <div class="faq-item" id="faq-item-3" data-faq-category="Policy">
+            <button class="faq-q-btn" id="faq-question-3" aria-expanded="false" aria-controls="faq-answer-3"><span class="faq-q-cat-badge">Policy</span><span class="faq-q-text">What does NEP 2020 actually say about skill education?</span><span class="faq-q-arrow" aria-hidden="true"><svg class="direction-icon toggle-arrow-icon" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><use href="#direction-arrow-down"></use></svg></span></button>
+            <div class="faq-answer" id="faq-answer-3" role="region" aria-labelledby="faq-question-3"><div class="faq-answer-inner">NEP 2020 mandates: no hard separation between vocational and academic streams; skill education as a Mandatory Full Mark Subject for Grades 6–10; 110 dedicated hours per year; exposure from Grade 6 onwards; and that by 2025, at least 50% of learners have meaningful vocational exposure. The Composite Skill Lab (CSL) is the institutional step towards this goal.</div></div>
+          </div>
+          <div class="faq-item" id="faq-item-4" data-faq-category="Policy">
+            <button class="faq-q-btn" id="faq-question-4" aria-expanded="false" aria-controls="faq-answer-4"><span class="faq-q-cat-badge">Policy</span><span class="faq-q-text">Is Kaushal Bodh mandatory even for schools that already offer a skill elective in Classes IX–XII?</span><span class="faq-q-arrow" aria-hidden="true"><svg class="direction-icon toggle-arrow-icon" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><use href="#direction-arrow-down"></use></svg></span></button>
+            <div class="faq-answer" id="faq-answer-4" role="region" aria-labelledby="faq-question-4"><div class="faq-answer-inner">Yes. Kaushal Bodh (Classes VI–VIII) and Kaushal Vikas (Classes IX–X) are both mandatory under NEP 2020 and NCF-SE 2023. Existing skill electives in senior classes (XI–XII) are separate specialisations and continue independently.</div></div>
+          </div>
+          <div class="faq-item" id="faq-item-5" data-faq-category="Timetable">
+            <button class="faq-q-btn" id="faq-question-5" aria-expanded="false" aria-controls="faq-answer-5"><span class="faq-q-cat-badge">Timetable</span><span class="faq-q-text">How many periods per week are required for skill education?</span><span class="faq-q-arrow" aria-hidden="true"><svg class="direction-icon toggle-arrow-icon" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><use href="#direction-arrow-down"></use></svg></span></button>
+            <div class="faq-answer" id="faq-answer-5" role="region" aria-labelledby="faq-question-5"><div class="faq-answer-inner">Schools must allocate 110 hours annually for skill education (Classes VI–X). This works out to approximately 4–5 periods per week. NCF-SE 2023 recommends combining these periods into blocks of 2 consecutive periods to allow meaningful hands-on work — a single period is too short for most practical activities.</div></div>
+          </div>
+          <div class="faq-item" id="faq-item-6" data-faq-category="Timetable">
+            <button class="faq-q-btn" id="faq-question-6" aria-expanded="false" aria-controls="faq-answer-6"><span class="faq-q-cat-badge">Timetable</span><span class="faq-q-text">How do we make space in an already full timetable?</span><span class="faq-q-arrow" aria-hidden="true"><svg class="direction-icon toggle-arrow-icon" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><use href="#direction-arrow-down"></use></svg></span></button>
+            <div class="faq-answer" id="faq-answer-6" role="region" aria-labelledby="faq-question-6"><div class="faq-answer-inner">NCF-SE 2023 provides an illustrative timetable that slots Vocational Education (VE) in double periods, including Saturdays. Practical strategies include: using two working Saturdays per month exclusively for VE periods; clubbing skill periods into double-period blocks; mapping 110 hours per year backwards from the academic calendar; and reviewing existing timetable for redundant slots that can be repurposed.</div></div>
+          </div>
+          <div class="faq-item" id="faq-item-7" data-faq-category="Timetable">
+            <button class="faq-q-btn" id="faq-question-7" aria-expanded="false" aria-controls="faq-answer-7"><span class="faq-q-cat-badge">Timetable</span><span class="faq-q-text">Will allocating 5 periods to vocational education reduce periods for other subjects?</span><span class="faq-q-arrow" aria-hidden="true"><svg class="direction-icon toggle-arrow-icon" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><use href="#direction-arrow-down"></use></svg></span></button>
+            <div class="faq-answer" id="faq-answer-7" role="region" aria-labelledby="faq-question-7"><div class="faq-answer-inner">Yes, some trade-off in total periods is expected — this is deliberate under NEP 2020, which explicitly calls for reducing curriculum content to enhance essential learning and critical thinking. Schools are encouraged to align subject teachers (e.g., biology teacher for agriculture, chemistry for food processing) to contextualise skill learning across subjects.</div></div>
+          </div>
+          <div class="faq-item" id="faq-item-8" data-faq-category="Skill Labs">
+            <button class="faq-q-btn" id="faq-question-8" aria-expanded="false" aria-controls="faq-answer-8"><span class="faq-q-cat-badge">Skill Labs</span><span class="faq-q-text">Is a Composite Skill Lab absolutely mandatory?</span><span class="faq-q-arrow" aria-hidden="true"><svg class="direction-icon toggle-arrow-icon" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><use href="#direction-arrow-down"></use></svg></span></button>
+            <div class="faq-answer" id="faq-answer-8" role="region" aria-labelledby="faq-question-8"><div class="faq-answer-inner">Yes. CBSE Circular No. Skill-75/2024 (August 23, 2024) mandates all affiliated schools to set up a Composite Skill Lab (CSL). Schools seeking fresh CBSE affiliation must have a CSL with all necessary equipment. Existing schools must comply with the mandate.</div></div>
+          </div>
+          <div class="faq-item" id="faq-item-9" data-faq-category="Skill Labs">
+            <button class="faq-q-btn" id="faq-question-9" aria-expanded="false" aria-controls="faq-answer-9"><span class="faq-q-cat-badge">Skill Labs</span><span class="faq-q-text">What is the minimum space requirement for a CSL?</span><span class="faq-q-arrow" aria-hidden="true"><svg class="direction-icon toggle-arrow-icon" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><use href="#direction-arrow-down"></use></svg></span></button>
+            <div class="faq-answer" id="faq-answer-9" role="region" aria-labelledby="faq-question-9"><div class="faq-answer-inner">One room of minimum 600 sq. ft for Classes VI–XII; OR two rooms of minimum 400 sq. ft each — one for Classes VI–X and one for Classes XI–XII. The room should have proper ventilation, at least two clear walls for pegboards, electrical wiring with 5A and 15A sockets, adequate lighting and fans, and ideally proximity to an outdoor/garden area.</div></div>
+          </div>
+          <div class="faq-item" id="faq-item-10" data-faq-category="Skill Labs">
+            <button class="faq-q-btn" id="faq-question-10" aria-expanded="false" aria-controls="faq-answer-10"><span class="faq-q-cat-badge">Skill Labs</span><span class="faq-q-text">What does it cost to set up a CSL?</span><span class="faq-q-arrow" aria-hidden="true"><svg class="direction-icon toggle-arrow-icon" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><use href="#direction-arrow-down"></use></svg></span></button>
+            <div class="faq-answer" id="faq-answer-10" role="region" aria-labelledby="faq-question-10"><div class="faq-answer-inner">The estimated cost is ₹3–6 lakhs depending on skill subjects chosen, lab size, type of furniture, and quantities of tools required. This is a suggestive range — schools investing in branded or specialised equipment may spend more. Tool lists for all 13 sectors are available in the CBSE CSL Guidelines document.</div></div>
+          </div>
+          <div class="faq-item" id="faq-item-11" data-faq-category="Skill Labs">
+            <button class="faq-q-btn" id="faq-question-11" aria-expanded="false" aria-controls="faq-answer-11"><span class="faq-q-cat-badge">Skill Labs</span><span class="faq-q-text">Can the CSL be combined with another existing lab like the IT lab or science lab?</span><span class="faq-q-arrow" aria-hidden="true"><svg class="direction-icon toggle-arrow-icon" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><use href="#direction-arrow-down"></use></svg></span></button>
+            <div class="faq-answer" id="faq-answer-11" role="region" aria-labelledby="faq-question-11"><div class="faq-answer-inner">Partially, with important caveats: The IT Lab can be leveraged for skill subjects requiring computers but cannot replace a CSL. The ATL/Tinkering Lab can supplement one form of work but cannot be designated as the CSL. The Makers Space Lab comes closest and may be converted if it meets all CSL specifications. The Home Science Lab can be used for food production but cannot replace the CSL.</div></div>
+          </div>
+          <div class="faq-item" id="faq-item-12" data-faq-category="Skill Labs">
+            <button class="faq-q-btn" id="faq-question-12" aria-expanded="false" aria-controls="faq-answer-12"><span class="faq-q-cat-badge">Skill Labs</span><span class="faq-q-text">Which sectors/skill subjects should we choose for the CSL?</span><span class="faq-q-arrow" aria-hidden="true"><svg class="direction-icon toggle-arrow-icon" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><use href="#direction-arrow-down"></use></svg></span></button>
+            <div class="faq-answer" id="faq-answer-12" role="region" aria-labelledby="faq-question-12"><div class="faq-answer-inner">The school should choose skill subjects that cover all three forms of work (Life Forms; Machines &amp; Materials; Human Services) and are locally relevant. Selection criteria:
+
+• Local context — what industries, farms, or services exist near the school that students can link to.
+• Availability of resources — tools, raw materials, and a teacher/trainer.
+• Access to local businesses for field visits, guest experts, and internship placements.
+• Aspirations of students and school management.
+
+📌 Note: NCF-SE 2023 recommends 6 vocations over Classes IX–X (2 per form of work) — the CSL should be equipped to support all 6.</div></div>
+          </div>
+          <div class="faq-item" id="faq-item-13" data-faq-category="Teacher Training">
+            <button class="faq-q-btn" id="faq-question-13" aria-expanded="false" aria-controls="faq-answer-13"><span class="faq-q-cat-badge">Teacher Training</span><span class="faq-q-text">Who will teach Kaushal Vikas? Must we hire a new teacher?</span><span class="faq-q-arrow" aria-hidden="true"><svg class="direction-icon toggle-arrow-icon" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><use href="#direction-arrow-down"></use></svg></span></button>
+            <div class="faq-answer" id="faq-answer-13" role="region" aria-labelledby="faq-question-13"><div class="faq-answer-inner">Schools do not necessarily need to hire a new teacher. NCF-SE 2023 explicitly recognises that trained local practitioners and experienced community resource persons can deliver vocational courses. Options include: identifying an existing teacher with relevant competency; appointing a dedicated skill teacher; engaging a locally trained resource trainer (artisan, practitioner); or using guest expert sessions from local industries, farms, or NGOs.</div></div>
+          </div>
+          <div class="faq-item" id="faq-item-14" data-faq-category="Teacher Training">
+            <button class="faq-q-btn" id="faq-question-14" aria-expanded="false" aria-controls="faq-answer-14"><span class="faq-q-cat-badge">Teacher Training</span><span class="faq-q-text">What training is available for teachers?</span><span class="faq-q-arrow" aria-hidden="true"><svg class="direction-icon toggle-arrow-icon" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><use href="#direction-arrow-down"></use></svg></span></button>
+            <div class="faq-answer" id="faq-answer-14" role="region" aria-labelledby="faq-question-14"><div class="faq-answer-inner">CBSE and organisations like Lend A Hand India conduct teacher training programmes on skill education pedagogy, curriculum, practical techniques, and safety. Schools should proactively reach out to CBSE and Lend A Hand India for scheduled training sessions. Contact schools@lendahandindia.org for implementation support.</div></div>
+          </div>
+          <div class="faq-item" id="faq-item-15" data-faq-category="Teacher Training">
+            <button class="faq-q-btn" id="faq-question-15" aria-expanded="false" aria-controls="faq-answer-15"><span class="faq-q-cat-badge">Teacher Training</span><span class="faq-q-text">Can existing subject teachers teach the vocational subject with relevant training?</span><span class="faq-q-arrow" aria-hidden="true"><svg class="direction-icon toggle-arrow-icon" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><use href="#direction-arrow-down"></use></svg></span></button>
+            <div class="faq-answer" id="faq-answer-15" role="region" aria-labelledby="faq-question-15"><div class="faq-answer-inner">Yes. An existing teacher with relevant subject background (science, home science, art) can be trained and assigned. This is the preferred approach for most schools. The key requirement is practical competency and willingness to facilitate hands-on learning — not just theoretical delivery.</div></div>
+          </div>
+          <div class="faq-item" id="faq-item-16" data-faq-category="Assessments">
+            <button class="faq-q-btn" id="faq-question-16" aria-expanded="false" aria-controls="faq-answer-16"><span class="faq-q-cat-badge">Assessments</span><span class="faq-q-text">How does assessment work for Kaushal Bodh (Classes VI–VIII)?</span><span class="faq-q-arrow" aria-hidden="true"><svg class="direction-icon toggle-arrow-icon" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><use href="#direction-arrow-down"></use></svg></span></button>
+            <div class="faq-answer" id="faq-answer-16" role="region" aria-labelledby="faq-question-16"><div class="faq-answer-inner">Assessment for Kaushal Bodh is observation, portfolio, and project-based — not examination-based. Teachers assess students on: portfolio evidence (photos, samples, reflections, work records); quality and process of project work; skills demonstrated, not just final output; and values such as dignity of labour, teamwork, and attention to detail.</div></div>
+          </div>
+          <div class="faq-item" id="faq-item-17" data-faq-category="Assessments">
+            <button class="faq-q-btn" id="faq-question-17" aria-expanded="false" aria-controls="faq-answer-17"><span class="faq-q-cat-badge">Assessments</span><span class="faq-q-text">How will Kaushal Vikas (Class 9–10) marks appear on the report card?</span><span class="faq-q-arrow" aria-hidden="true"><svg class="direction-icon toggle-arrow-icon" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><use href="#direction-arrow-down"></use></svg></span></button>
+            <div class="faq-answer" id="faq-answer-17" role="region" aria-labelledby="faq-question-17"><div class="faq-answer-inner">Kaushal Vikas is a marks-based, board-assessed subject. The report card will reflect marks (not just grades). The split is: 75% demonstration/portfolio-based and 25% written examination. For Class 10 board exams, it will be treated as a full subject with marks contributing to the overall score.</div></div>
+          </div>
+          <div class="faq-item" id="faq-item-18" data-faq-category="Assessments">
+            <button class="faq-q-btn" id="faq-question-18" aria-expanded="false" aria-controls="faq-answer-18"><span class="faq-q-cat-badge">Assessments</span><span class="faq-q-text">Is the Kaushal Vikas exam a board paper or school assessment for Class 10?</span><span class="faq-q-arrow" aria-hidden="true"><svg class="direction-icon toggle-arrow-icon" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><use href="#direction-arrow-down"></use></svg></span></button>
+            <div class="faq-answer" id="faq-answer-18" role="region" aria-labelledby="faq-question-18"><div class="faq-answer-inner">It is a board-level subject (Subject Code 444). The Class 10 board exam will include a written component (25%) assessed by CBSE, alongside the school-assessed practical/portfolio component (75%). Schools should clarify the exact examination structure with CBSE as updated guidelines are issued.</div></div>
+          </div>
+          <div class="faq-item" id="faq-item-19" data-faq-category="Assessments">
+            <button class="faq-q-btn" id="faq-question-19" aria-expanded="false" aria-controls="faq-answer-19"><span class="faq-q-cat-badge">Assessments</span><span class="faq-q-text">Is it mandatory to use the NCERT textbook for Kaushal Bodh/Kaushal Vikas?</span><span class="faq-q-arrow" aria-hidden="true"><svg class="direction-icon toggle-arrow-icon" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><use href="#direction-arrow-down"></use></svg></span></button>
+            <div class="faq-answer" id="faq-answer-19" role="region" aria-labelledby="faq-question-19"><div class="faq-answer-inner">Yes, the NCERT textbook is the prescribed text for Kaushal Vikas (Class 9 onwards). For Kaushal Bodh (Classes VI–VIII), NCERT has developed Kaushal Bodh textbooks that schools should follow. While the schools can consider their own projects and vocations, the topics, project structure and curriculum must align with CBSE/NCERT criteria and guidelines.</div></div>
+          </div>
+          <div class="faq-item" id="faq-item-20" data-faq-category="Assessments">
+            <button class="faq-q-btn" id="faq-question-20" aria-expanded="false" aria-controls="faq-answer-20"><span class="faq-q-cat-badge">Assessments</span><span class="faq-q-text">What evidence must schools maintain for Kaushal Bodh?</span><span class="faq-q-arrow" aria-hidden="true"><svg class="direction-icon toggle-arrow-icon" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><use href="#direction-arrow-down"></use></svg></span></button>
+            <div class="faq-answer" id="faq-answer-20" role="region" aria-labelledby="faq-question-20"><div class="faq-answer-inner">Schools should maintain: student portfolios (physical or digital folders with photos, samples, sketches, process notes from each project); teacher observation records; project documentation (topic, steps, outcomes, and student reflections); attendance and hours log confirming 110 hours per year are met; and Kaushal Mela records (photos, presentations from the year-end showcase).</div></div>
+          </div>
+          <!-- FAQ-LIST:END -->
         </div>
 
         <!-- Empty state -->
@@ -1805,9 +1484,9 @@
 
         <!-- Resource Tabs -->
         <div class="res-tabs reveal" role="tablist" aria-label="Resource categories">
-          <button class="res-tab active" data-tab="guides" onclick="switchResTab(this)" role="tab" aria-selected="true">📚 Guides &amp; Tools</button>
-          <button class="res-tab" data-tab="webinars" onclick="switchResTab(this)" role="tab" aria-selected="false">🎥 Webinar Library</button>
-          <button class="res-tab" data-tab="brochures" onclick="switchResTab(this)" role="tab" aria-selected="false">📄 Downloadable Brochures</button>
+          <button class="res-tab active" data-tab="guides" data-gtag-label="resource_tab_guides" onclick="switchResTab(this)" role="tab" aria-selected="true">📚 Guides &amp; Tools</button>
+          <button class="res-tab" data-tab="webinars" data-gtag-label="resource_tab_webinars" onclick="switchResTab(this)" role="tab" aria-selected="false">🎥 Webinar Library</button>
+          <button class="res-tab" data-tab="brochures" data-gtag-label="resource_tab_brochures" onclick="switchResTab(this)" role="tab" aria-selected="false">📄 Downloadable Brochures</button>
         </div>
 
         <!-- ─────────────────────────────────────────────────────────
@@ -1817,7 +1496,7 @@
           <div class="resource-cards">
 
             <!-- NEP 2020 -->
-            <div class="resource-card">
+            <div class="resource-card" id="resource-nep2020">
               <div class="resource-card-visible">
                 <div class="resource-icon">📄</div>
                 <div class="resource-summary">
@@ -1839,7 +1518,7 @@
             </div>
 
             <!-- NCF 2023 -->
-            <div class="resource-card">
+            <div class="resource-card" id="resource-ncf2023">
               <div class="resource-card-visible">
                 <div class="resource-icon">📘</div>
                 <div class="resource-summary">
@@ -1861,7 +1540,7 @@
             </div>
 
             <!-- CBSE Circulars -->
-            <div class="resource-card">
+            <div class="resource-card" id="resource-cbse-circulars">
               <div class="resource-card-visible">
                 <div class="resource-icon">🏛️</div>
                 <div class="resource-summary">
@@ -2021,10 +1700,9 @@
           <div class="footer-col">
             <h4>On This Page</h4>
             <ul>
-              <li><a href="#about">About LAHI</a></li>
+              <li><a href="#about" data-gtag-label="about_lahi_footer">About Us</a></li>
               <!-- <li><a href="#policy">NEP-NCF Context</a></li> -->
-              <li><a href="#programmes">Programmes</a></li>
-              <li><a href="#provides">What We Offer</a></li>
+              <li><a href="#programmes">What We Offer</a></li>
               <!-- <li><a href="#timetable-gen">Timetable Generator</a></li> -->
               <!-- <li><a href="#visit">Exposure Visit</a></li> -->
               <!-- <li><a href="#faq">FAQs</a></li> -->
@@ -2065,7 +1743,7 @@
           </div>
         </div>
         <div class="footer-bottom">
-          <p>© 2026 Lend A Hand India. All rights reserved.</p>
+          <p>© 2026 Lend A Hand India. All rights reserved. · <button type="button" class="footer-cookie-btn" data-cookie-settings>Cookie settings</button></p>
           <p>
             An initiative in collaboration with CBSE under
             <a href="#">National Education Policy 2020</a>
@@ -2088,6 +1766,7 @@
     </a>
 
     <script src="https://calendar.google.com/calendar/scheduling-button-script.js" async></script>
+    <script src="analytics.js"></script>
     <script src="script.js"></script>
   </body>
 </html>
