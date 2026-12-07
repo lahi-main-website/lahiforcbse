@@ -233,9 +233,11 @@ function readinessSpreadsheetId() {
 /** Returns the responses tab, creating it with a formatted header row if it doesn't exist yet. */
 function getReadinessSheet() {
   const ss = SpreadsheetApp.openById(readinessSpreadsheetId());
-  let sheet = ss.getSheetByName(READINESS_SHEET);
-  if (!sheet) {
-    sheet = ss.insertSheet(READINESS_SHEET);
+  const sheet = ss.getSheetByName(READINESS_SHEET) || ss.insertSheet(READINESS_SHEET);
+  // (Re)create the heading row if it's missing — e.g. a new tab, or row 1 was deleted by hand.
+  const firstCell = sheet.getLastRow() > 0 ? String(sheet.getRange(1, 1).getValue()).trim() : '';
+  if (firstCell !== READINESS_COLUMNS[0][1]) {
+    if (sheet.getLastRow() > 0) sheet.insertRowBefore(1);  // keep any existing answers below the headings
     const header = sheet.getRange(1, 1, 1, READINESS_COLUMNS.length);
     header.setValues([READINESS_COLUMNS.map(c => c[1])])
       .setFontWeight('bold').setBackground('#894b07').setFontColor('#ffffff').setWrap(true);
