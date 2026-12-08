@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="has-topbar">
 <head>
   <meta charset="UTF-8" />
   <link rel="icon" href="../../favicon.ico" sizes="16x16 32x32 48x48" />
@@ -55,13 +55,56 @@
 </head>
 <body class="blog-page">
   <div class="reading-progress" aria-hidden="true"><span id="reading-progress-bar"></span></div>
+    <div class="topbar" role="complementary" aria-label="Contact and social links">
+      <div class="topbar-inner">
+        <a class="topbar-link topbar-link--mail" href="mailto:schools@lendahandindia.org" aria-label="Email Lend A Hand India at schools@lendahandindia.org">
+            <svg viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M40,52H216a12,12,0,0,1,12,12V192a12,12,0,0,1-12,12H40a12,12,0,0,1-12-12V64A12,12,0,0,1,40,52ZM44,70L128,146L212,70L212,92L128,168L44,92Z"/></svg>
+          <span class="topbar-mail-long">schools@lendahandindia.org</span>
+          <span class="topbar-mail-short">Email</span>
+        </a>
+        <ul class="topbar-links" aria-label="Lend A Hand India on social media">
+          <li>
+            <a class="topbar-link topbar-link--icon topbar-link--yt" href="https://www.youtube.com/@LendAHandIndia" target="_blank" rel="noopener" aria-label="Lend A Hand India on YouTube (opens in a new tab)" title="YouTube">
+              <svg viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M24,128c0,29.91,3.07,47.45,5.41,56.47A16,16,0,0,0,39,195.42C72.52,208.35,128,208,128,208s55.48.35,89-12.58a16,16,0,0,0,9.63-10.95c2.34-9,5.41-26.56,5.41-56.47s-3.07-47.45-5.41-56.47a16,16,0,0,0-9.63-11C183.48,47.65,128,48,128,48s-55.48-.35-89,12.58a16,16,0,0,0-9.63,11C27.07,80.54,24,98.09,24,128ZM112,92l52,36-52,36Z"/><path class="yt-play" fill="none" d="M112,92l52,36-52,36Z"/></svg>
+            </a>
+          </li>
+          <li>
+            <a class="topbar-link topbar-link--icon topbar-link--ig" href="https://www.instagram.com/lendahandindia/" target="_blank" rel="noopener" aria-label="Lend A Hand India on Instagram (opens in a new tab)" title="Instagram">
+              <svg viewBox="0 0 256 256" aria-hidden="true" focusable="false"><defs><radialGradient id="topbar-ig-gradient" gradientUnits="userSpaceOnUse" cx="77" cy="274" r="384"><stop offset="0" stop-color="#fdf497"/><stop offset="0.05" stop-color="#fdf497"/><stop offset="0.45" stop-color="#fd5949"/><stop offset="0.6" stop-color="#d6249f"/><stop offset="0.9" stop-color="#285aeb"/></radialGradient></defs><g class="ig-glyph"><rect x="32" y="32" width="192" height="192" rx="48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="18"/><circle cx="128" cy="128" r="40" fill="none" stroke="currentColor" stroke-miterlimit="10" stroke-width="18"/><circle class="ig-dot" cx="180" cy="76" r="13" fill="currentColor"/></g></svg>
+            </a>
+          </li>
+          <li>
+            <a class="topbar-link topbar-link--icon topbar-link--fb" href="https://www.facebook.com/lendahandindia/" target="_blank" rel="noopener" aria-label="Lend A Hand India on Facebook (opens in a new tab)" title="Facebook">
+              <svg viewBox="0 0 256 256" aria-hidden="true" focusable="false"><defs><mask id="topbar-fb-mask"><rect width="256" height="256" fill="#fff"/><path d="M170,86H153a25,25,0,0,0-25,25V240" fill="none" stroke="#000" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/><line x1="98" y1="144" x2="160" y2="144" stroke="#000" stroke-width="24" stroke-linecap="round"/></mask></defs><circle cx="128" cy="128" r="104" fill="currentColor" mask="url(#topbar-fb-mask)"/></svg>
+            </a>
+          </li>
+          <li>
+            <a class="topbar-link topbar-link--icon topbar-link--li" href="https://in.linkedin.com/company/lendahandindia" target="_blank" rel="noopener" aria-label="Lend A Hand India on LinkedIn (opens in a new tab)" title="LinkedIn">
+              <svg viewBox="0 0 256 256" aria-hidden="true" focusable="false"><defs><mask id="topbar-li-mask"><rect width="256" height="256" fill="#fff"/><line x1="88" y1="116" x2="88" y2="180" stroke="#000" stroke-width="24" stroke-linecap="round"/><line x1="124" y1="116" x2="124" y2="180" stroke="#000" stroke-width="24" stroke-linecap="round"/><path d="M124,144a30,30,0,0,1,60,0v36" fill="none" stroke="#000" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/><circle cx="88" cy="80" r="15" fill="#000"/></mask></defs><rect x="28" y="28" width="200" height="200" rx="28" fill="currentColor" mask="url(#topbar-li-mask)"/></svg>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- NAV -->
+
   <nav>
   <a href="../../index.html" class="nav-logo">
     <img src="../../assets/logo-lahi.png" alt="Lend A Hand India — Building A Skilled Tomorrow" />
   </a>
   <ul class="nav-links">
     <li><a href="../../index.html#about">About LAHI</a></li>
-    <li><a href="../../index.html#programmes">What We Offer</a></li>
+    <li class="dropdown" id="offer-dropdown">
+      <button class="dropdown-toggle" type="button" aria-expanded="false" aria-controls="offer-dropdown-menu">
+        What We Offer
+        <svg class="dropdown-chevron" width="14" height="14" viewBox="0 0 256 256" aria-hidden="true"><polyline points="48 96 128 176 208 96" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="24"></polyline></svg>
+      </button>
+      <ul class="dropdown-menu" id="offer-dropdown-menu">
+        <li><a href="../../index.html#programmes">Our Programmes</a></li>
+        <li><a href="../../composite-skill-lab/">Composite Skill Lab Set Up</a></li>
+      </ul>
+    </li>
     <li><a href="../../index.html#partners">Partner Schools</a></li>
     <li class="dropdown" id="resources-dropdown">
       <button class="dropdown-toggle" type="button" aria-expanded="false" aria-controls="resources-dropdown-menu">
@@ -90,7 +133,15 @@
 </nav>
 <div class="mobile-nav-overlay" id="mobile-nav">
   <a href="../../index.html#about" class="mobile-nav-link">About LAHI</a>
-  <a href="../../index.html#programmes" class="mobile-nav-link">What We Offer</a>
+  <div class="mobile-nav-dropdown">
+    <button class="mobile-nav-link mobile-dropdown-toggle" type="button" aria-expanded="false" aria-controls="mobile-offer-menu">
+      What We Offer <svg class="mobile-dropdown-chevron" width="14" height="14" viewBox="0 0 256 256" aria-hidden="true"><polyline points="48 96 128 176 208 96" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="24"></polyline></svg>
+    </button>
+    <div class="mobile-dropdown-menu" id="mobile-offer-menu">
+      <a href="../../index.html#programmes" class="mobile-sub-nav-link">Our Programmes</a>
+      <a href="../../composite-skill-lab/" class="mobile-sub-nav-link">Composite Skill Lab Set Up</a>
+    </div>
+  </div>
   <a href="../../index.html#partners" class="mobile-nav-link">Partner Schools</a>
   <div class="mobile-nav-dropdown">
     <button class="mobile-nav-link mobile-dropdown-toggle" type="button" aria-expanded="false" aria-controls="mobile-resources-menu">
@@ -431,6 +482,7 @@
   </div>
 </footer>
   <script src="../../analytics.js"></script>
+  <script src="../../nav-active.js"></script>
   <script src="../../blog/blog.js"></script>
 </body>
 </html>
