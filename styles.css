@@ -8723,6 +8723,83 @@ html.has-topbar {
 }
 
 /* ============================================================
+   MOBILE POLISH — comfortable tap targets and readable small text
+   ============================================================ */
+@media (max-width: 1080px) {
+  .mobile-header-cta { min-height: 38px; }
+  .nav-hamburger { min-width: 44px; min-height: 44px; justify-content: center; align-items: center; }
+}
+@media (max-width: 760px) {
+  .resource-view-btn { min-height: 40px; }
+  .blog-filter { min-height: 40px; }
+  .article-back,
+  .ra-back-link { display: inline-flex; align-items: center; min-height: 40px; }
+  .csl-breadcrumb a { display: inline-block; padding: 10px 0; }
+  .instagram-reels-scrollbar { height: 28px; }
+
+  .hero-pillar-label,
+  .stat-label,
+  .countdown-label,
+  .policy-step-kind,
+  .faq-q-cat-badge,
+  .instagram-reel-new,
+  .blog-tag,
+  .footer-col h4 { font-size: 0.75rem; }
+  .section-label,
+  .hero-eyebrow,
+  .badge-label,
+  .countdown-kicker,
+  .comp-badge,
+  .csl-card-kicker,
+  .ra-step-kicker,
+  .ra-q-num { font-size: 0.78rem; }
+  .form-note { font-size: 0.8rem; }
+}
+
+/* Tables become stacked cards on phones (no sideways scrolling) */
+@media (max-width: 640px) {
+  .comparison-table-wrap { overflow: visible; border: 0; box-shadow: none; background: transparent; }
+  .comparison-table { min-width: 0; background: transparent; }
+  .comparison-table thead { display: none; }
+  .comparison-table tbody { display: grid; gap: 12px; }
+  .comparison-table tbody tr {
+    display: grid; grid-template-columns: 1fr 1fr; background: var(--surface);
+    border: 1px solid var(--border); border-radius: var(--radius-md); overflow: hidden;
+  }
+  .comparison-table tbody tr:last-child { border-bottom: 1px solid var(--border); }
+  .comparison-table td { display: block; padding: 12px 14px; font-size: 0.88rem; }
+  .comparison-table td.comp-aspect {
+    grid-column: 1 / -1; background: var(--ink); color: #fff; font-size: 0.95rem; padding: 10px 14px;
+  }
+  .comparison-table td.comp-typical { border-right: 1px solid var(--border); }
+  .comparison-table td.comp-lahi { background: #fdf3e8; }
+  .comparison-table td.comp-typical::before,
+  .comparison-table td.comp-lahi::before {
+    display: block; margin-bottom: 4px; font-size: 0.72rem; font-weight: 700;
+    letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted);
+  }
+  .comparison-table td.comp-typical::before { content: "Typical approach"; }
+  .comparison-table td.comp-lahi::before { content: "With LAHI"; color: var(--saffron); }
+
+  .csl-table-wrap { overflow: visible; border: 0; background: transparent; }
+  .csl-table { min-width: 0; }
+  .csl-table thead { display: none; }
+  .csl-table tbody { display: grid; gap: 12px; }
+  .csl-table tr {
+    display: block; background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius-md); overflow: hidden;
+  }
+  .csl-sec--white .csl-table tr { background: var(--cream); }
+  .csl-table td { display: block; border-top: 1px solid var(--border); padding: 10px 14px; }
+  .csl-table td:first-child { border-top: 0; background: var(--teal); color: #fff; }
+  .csl-table--mistakes td:first-child { background: var(--saffron); }
+  .csl-table td:not(:first-child)::before {
+    content: attr(data-label); display: block; margin-bottom: 2px; font-size: 0.72rem; font-weight: 700;
+    letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted);
+  }
+}
+
+/* ============================================================
    ACTIVE NAV ITEM (set by nav-active.js)
    ============================================================ */
 .nav-links > li > a,
