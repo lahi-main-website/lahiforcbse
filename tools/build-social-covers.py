@@ -23,7 +23,7 @@ COVERS = {
     'readiness-assessment-cover.jpg': dict(
         kicker='CSL Readiness Assessment',
         title='Is Your School Ready for a Composite Skill Lab?',
-        points='Six quick questions|Space, students and facilities|Budget planning guidance',
+        points='A few quick questions|Space, students and skill areas|Budget planning guidance',
         photo='../../assets/students-hands-on-activity-karigar.webp', pos='center'),
 }
 

@@ -172,12 +172,15 @@ const READINESS_COLUMNS = [
   ['phone', 'Phone / WhatsApp'],
   ['email', 'Email'],
   ['whatsappConsent', 'WhatsApp OK'],
+  ['dataConsent', 'Data Use Consent'],
   ['board', 'Q1 Board'],
   ['strength', 'Q2 Student Strength'],
-  ['batchSize', 'Q3 Students per Batch'],
+  ['batchSize', 'Q3 Students per Session'],
   ['space', 'Q4 Space Available'],
-  ['initiatives', 'Q5 Existing Initiatives'],
-  ['budgetStage', 'Q6 Budget Stage'],
+  ['spaceFeatures', 'Q5 Space Features'],
+  ['initiatives', 'Q6 Existing Initiatives'],
+  ['skillAreas', 'Q7 Skill Areas of Interest'],
+  ['budgetStage', 'Q8 Budget Stage'],
   ['heardFrom', 'Heard About Us'],
   ['page', 'Page']
 ];
@@ -187,6 +190,7 @@ function doPost(e) {
     const data = JSON.parse((e && e.postData && e.postData.contents) || '{}');
     if (data.type !== 'readiness-assessment') return jsonOut({ ok: false, error: 'Unknown form' });
     if (data.website) return jsonOut({ ok: true }); // spam trap filled — drop silently
+    if (data.dataConsent !== 'Yes') return jsonOut({ ok: false, error: 'Consent not given' });
 
     const email = String(data.email || '').trim();
     const name = String(data.fullName || '').trim();
@@ -338,7 +342,9 @@ function testReadinessSubmission() {
     school: 'Test School', state: 'Maharashtra', city: 'Pune', phone: '9800000000',
     email: Session.getActiveUser().getEmail(), whatsappConsent: 'Yes', board: 'CBSE',
     strength: '500–1,000', batchSize: '31–40', space: 'One room of approximately 400 sq. ft.',
-    initiatives: ['Computer/IT Lab'], budgetStage: 'Preparing a budget proposal for approval.',
+    spaceFeatures: ['It is on the ground floor'], initiatives: ['Computer/IT Lab'],
+    skillAreas: ['Electrical', 'Food processing'], dataConsent: 'Yes',
+    budgetStage: 'Preparing a budget proposal for approval',
     heardFrom: 'Google Search', page: 'test'
   };
   const res = doPost({ postData: { contents: JSON.stringify(sample) } });
