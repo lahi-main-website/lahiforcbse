@@ -21,7 +21,7 @@ COVERS = {
         points='Composite Skill Labs|Teacher readiness|NEP 2020 and CBSE implementation',
         photo='../../assets/teacher-capacity-building-training.webp', pos='center'),
     'readiness-assessment-cover.jpg': dict(
-        kicker='Composite Skill Lab Readiness Assessment',
+        kicker='CSL Readiness Assessment',
         title='Is Your School Ready for a Composite Skill Lab?',
         points='A few quick questions|Space, students and skill areas|Budget planning guidance',
         photo='../../assets/students-hands-on-activity-karigar.webp', pos='center'),
