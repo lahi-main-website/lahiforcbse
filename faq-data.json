@@ -20,7 +20,7 @@
   {
     "category": "Policy",
     "question": "What does NEP 2020 actually say about skill education?",
-    "answer": "NEP 2020 mandates: no hard separation between vocational and academic streams; skill education as a Mandatory Full Mark Subject for Grades 6–10; 110 dedicated hours per year; exposure from Grade 6 onwards; and that by 2025, at least 50% of learners have meaningful vocational exposure. The Composite Skill Lab (CSL) is the institutional step towards this goal.",
+    "answer": "NEP 2020 mandates: no hard separation between vocational and academic streams; skill education as a Mandatory Full Mark Subject for Grades 6–10; 110 dedicated hours per year; exposure from Grade 6 onwards; and that by 2025, at least 50% of learners have meaningful vocational exposure. The Composite Skill Lab is the institutional step towards this goal.",
     "status": "Active"
   },
   {
@@ -50,31 +50,31 @@
   {
     "category": "Skill Labs",
     "question": "Is a Composite Skill Lab absolutely mandatory?",
-    "answer": "Yes. CBSE Circular No. Skill-75/2024 (August 23, 2024) mandates all affiliated schools to set up a Composite Skill Lab (CSL). Schools seeking fresh CBSE affiliation must have a CSL with all necessary equipment. Existing schools must comply with the mandate.",
+    "answer": "Yes. CBSE Circular No. Skill-75/2024 (August 23, 2024) mandates all affiliated schools to set up a Composite Skill Lab. Schools seeking fresh CBSE affiliation must have a composite skill lab with all necessary equipment. Existing schools must comply with the mandate.",
     "status": "Active"
   },
   {
     "category": "Skill Labs",
-    "question": "What is the minimum space requirement for a CSL?",
+    "question": "What is the minimum space requirement for a composite skill lab?",
     "answer": "One room of minimum 600 sq. ft for Classes VI–XII; OR two rooms of minimum 400 sq. ft each — one for Classes VI–X and one for Classes XI–XII. The room should have proper ventilation, at least two clear walls for pegboards, electrical wiring with 5A and 15A sockets, adequate lighting and fans, and ideally proximity to an outdoor/garden area.",
     "status": "Active"
   },
   {
     "category": "Skill Labs",
-    "question": "What does it cost to set up a CSL?",
-    "answer": "The estimated cost is ₹3–6 lakhs depending on skill subjects chosen, lab size, type of furniture, and quantities of tools required. This is a suggestive range — schools investing in branded or specialised equipment may spend more. Tool lists for all 13 sectors are available in the CBSE CSL Guidelines document.",
+    "question": "What does it cost to set up a composite skill lab?",
+    "answer": "The estimated cost is ₹3–6 lakhs depending on skill subjects chosen, lab size, type of furniture, and quantities of tools required. This is a suggestive range — schools investing in branded or specialised equipment may spend more. Tool lists for all 13 sectors are available in the CBSE Composite Skill Lab Guidelines document.",
     "status": "Active"
   },
   {
     "category": "Skill Labs",
-    "question": "Can the CSL be combined with another existing lab like the IT lab or science lab?",
-    "answer": "Partially, with important caveats: The IT Lab can be leveraged for skill subjects requiring computers but cannot replace a CSL. The ATL/Tinkering Lab can supplement one form of work but cannot be designated as the CSL. The Makers Space Lab comes closest and may be converted if it meets all CSL specifications. The Home Science Lab can be used for food production but cannot replace the CSL.",
+    "question": "Can the composite skill lab be combined with another existing lab like the IT lab or science lab?",
+    "answer": "Partially, with important caveats: The IT Lab can be leveraged for skill subjects requiring computers but cannot replace a composite skill lab. The ATL/Tinkering Lab can supplement one form of work but cannot be designated as the composite skill lab. The Makers Space Lab comes closest and may be converted if it meets all composite skill lab specifications. The Home Science Lab can be used for food production but cannot replace the composite skill lab.",
     "status": "Active"
   },
   {
     "category": "Skill Labs",
-    "question": "Which sectors/skill subjects should we choose for the CSL?",
-    "answer": "The school should choose skill subjects that cover all three forms of work (Life Forms; Machines & Materials; Human Services) and are locally relevant. Selection criteria:\n\n• Local context — what industries, farms, or services exist near the school that students can link to.\n• Availability of resources — tools, raw materials, and a teacher/trainer.\n• Access to local businesses for field visits, guest experts, and internship placements.\n• Aspirations of students and school management.\n\n📌 Note: NCF-SE 2023 recommends 6 vocations over Classes IX–X (2 per form of work) — the CSL should be equipped to support all 6.",
+    "question": "Which sectors/skill subjects should we choose for the composite skill lab?",
+    "answer": "The school should choose skill subjects that cover all three forms of work (Life Forms; Machines & Materials; Human Services) and are locally relevant. Selection criteria:\n\n• Local context — what industries, farms, or services exist near the school that students can link to.\n• Availability of resources — tools, raw materials, and a teacher/trainer.\n• Access to local businesses for field visits, guest experts, and internship placements.\n• Aspirations of students and school management.\n\n📌 Note: NCF-SE 2023 recommends 6 vocations over Classes IX–X (2 per form of work) — the composite skill lab should be equipped to support all 6.",
     "status": "Active"
   },
   {

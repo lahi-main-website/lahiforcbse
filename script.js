@@ -614,7 +614,7 @@ const RESOURCES_JSON_URL = './resources.json';
 const JSONP_TIMEOUT_MS   = 7000; // 7 s before falling back to local JSON
 const BROCHURE_DISPLAY_CONFIG = Object.freeze([
   Object.freeze({
-    title: 'CSL',
+    title: 'Composite Skill Lab',
     description: 'Composite Skill Lab model and implementation support for schools.',
     aliases: ['csl', 'cbse vocational guide', 'cbse skill education brochure'],
     fallbackFileURL: 'https://drive.google.com/file/d/1iIKNeShAVk78uvjr0u4CmCvCJk9205DH/view?usp=sharing',
@@ -1349,9 +1349,9 @@ console.log('[LAHI CMS] Module definitions complete — waiting for DOMContentLo
       sourceUrl: 'https://youtube.com/shorts/0jzWxqdk1Qo',
       src: 'https://www.youtube-nocookie.com/embed/0jzWxqdk1Qo',
       poster: 'https://i.ytimg.com/vi/0jzWxqdk1Qo/hqdefault.jpg',
-      title: 'CSL Video 1',
+      title: 'Composite Skill Lab Video 1',
       orientation: 'portrait',
-      alt: 'Preview of CSL Video 1'
+      alt: 'Preview of Composite Skill Lab Video 1'
     },
     {
       type: 'video',
@@ -1359,9 +1359,9 @@ console.log('[LAHI CMS] Module definitions complete — waiting for DOMContentLo
       reelCode: 'Db2KxLbiFFk',
       sourceUrl: 'https://www.instagram.com/reel/Db2KxLbiFFk/',
       poster: './assets/students-renewable-energy-model-lab.webp',
-      title: 'CSL Video 2',
+      title: 'Composite Skill Lab Video 2',
       orientation: 'portrait',
-      alt: 'Preview of CSL Video 2'
+      alt: 'Preview of Composite Skill Lab Video 2'
     },
     {
       type: 'video',
