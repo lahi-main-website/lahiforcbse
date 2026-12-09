@@ -14,8 +14,7 @@ function setDirectionIcon(icon, direction, family) {
   const hamburger = document.getElementById('hamburger');
   const mobileNav = document.getElementById('mobile-nav');
   const mobileLinks = document.querySelectorAll('.mobile-nav-overlay a');
-  const mobileResources = document.querySelector('.mobile-nav-dropdown');
-  const mobileResourcesToggle = document.querySelector('.mobile-dropdown-toggle');
+  const mobileDropdowns = document.querySelectorAll('.mobile-nav-dropdown');
   const mobileHeaderCta = document.querySelector('.mobile-header-cta');
   const responsiveRegisterCtas = document.querySelectorAll('[data-responsive-register-cta]');
   const mobileRegisterTarget = window.matchMedia('(max-width: 860px)');
@@ -38,11 +37,15 @@ function setDirectionIcon(icon, direction, family) {
     hamburger.setAttribute('aria-expanded', 'false');
     mobileNav.classList.remove('open');
     document.body.style.overflow = '';
-    if (mobileResources && mobileResourcesToggle) {
-      mobileResources.classList.remove('is-open');
-      mobileResourcesToggle.setAttribute('aria-expanded', 'false');
-      setDirectionIcon(mobileResourcesToggle.querySelector('.mobile-dropdown-chevron'), 'down', 'caret');
-    }
+    mobileDropdowns.forEach(dropdown => setMobileDropdown(dropdown, false));
+  }
+
+  function setMobileDropdown(dropdown, open) {
+    const toggle = dropdown.querySelector('.mobile-dropdown-toggle');
+    if (!toggle) return;
+    dropdown.classList.toggle('is-open', open);
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    setDirectionIcon(toggle.querySelector('.mobile-dropdown-chevron'), open ? 'up' : 'down', 'caret');
   }
  
   hamburger.addEventListener('click', () => {
@@ -60,53 +63,52 @@ function setDirectionIcon(icon, direction, family) {
     mobileHeaderCta.addEventListener('click', closeMobileNav);
   }
 
-  if (mobileResources && mobileResourcesToggle) {
-    mobileResourcesToggle.addEventListener('click', () => {
-      const isOpen = mobileResources.classList.toggle('is-open');
-      mobileResourcesToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-      setDirectionIcon(mobileResourcesToggle.querySelector('.mobile-dropdown-chevron'), isOpen ? 'up' : 'down', 'caret');
-    });
-  }
+  mobileDropdowns.forEach(dropdown => {
+    const toggle = dropdown.querySelector('.mobile-dropdown-toggle');
+    if (!toggle) return;
+    toggle.addEventListener('click', () => setMobileDropdown(dropdown, !dropdown.classList.contains('is-open')));
+  });
 
-  // ── Resources dropdown ──
-  const resourcesDropdown = document.getElementById('resources-dropdown');
-  const resourcesToggle = resourcesDropdown && resourcesDropdown.querySelector('.dropdown-toggle');
-
-  function setResourcesDropdown(open) {
-    if (!resourcesDropdown || !resourcesToggle) return;
-    resourcesDropdown.classList.toggle('is-open', open);
-    resourcesToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-    setDirectionIcon(resourcesToggle.querySelector('.dropdown-chevron'), open ? 'up' : 'down', 'caret');
-  }
-
-  if (resourcesDropdown && resourcesToggle) {
-    resourcesToggle.addEventListener('click', (event) => {
+  // ── Desktop nav dropdowns (What We Offer, Resources) ──
+  document.querySelectorAll('.nav-links .dropdown').forEach(dropdown => {
+    const toggle = dropdown.querySelector('.dropdown-toggle');
+    if (!toggle) return;
+    const setOpen = (open) => {
+      dropdown.classList.toggle('is-open', open);
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      setDirectionIcon(toggle.querySelector('.dropdown-chevron'), open ? 'up' : 'down', 'caret');
+    };
+    dropdown._setOpen = setOpen;
+    toggle.addEventListener('click', (event) => {
       event.stopPropagation();
-      setResourcesDropdown(!resourcesDropdown.classList.contains('is-open'));
+      const willOpen = !dropdown.classList.contains('is-open');
+      // only one menu open at a time
+      document.querySelectorAll('.nav-links .dropdown.is-open').forEach(other => {
+        if (other !== dropdown && other._setOpen) other._setOpen(false);
+      });
+      setOpen(willOpen);
     });
-    resourcesDropdown.addEventListener('mouseenter', () => setResourcesDropdown(true));
-    resourcesDropdown.addEventListener('mouseleave', () => {
-      if (!resourcesDropdown.contains(document.activeElement)) setResourcesDropdown(false);
+    dropdown.addEventListener('mouseenter', () => setOpen(true));
+    dropdown.addEventListener('mouseleave', () => {
+      if (!dropdown.contains(document.activeElement)) setOpen(false);
     });
-    resourcesDropdown.addEventListener('focusin', () => setResourcesDropdown(true));
-    resourcesDropdown.addEventListener('focusout', () => {
+    dropdown.addEventListener('focusin', () => setOpen(true));
+    dropdown.addEventListener('focusout', () => {
       setTimeout(() => {
-        if (!resourcesDropdown.contains(document.activeElement)) setResourcesDropdown(false);
+        if (!dropdown.contains(document.activeElement)) setOpen(false);
       }, 0);
     });
-    resourcesDropdown.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => setResourcesDropdown(false));
-    });
+    dropdown.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setOpen(false)));
     document.addEventListener('click', (event) => {
-      if (!resourcesDropdown.contains(event.target)) setResourcesDropdown(false);
+      if (!dropdown.contains(event.target)) setOpen(false);
     });
-    resourcesDropdown.addEventListener('keydown', (event) => {
+    dropdown.addEventListener('keydown', (event) => {
       if (event.key === 'Escape') {
-        setResourcesDropdown(false);
-        resourcesToggle.focus();
+        setOpen(false);
+        toggle.focus();
       }
     });
-  }
+  });
 
   // ── Scroll reveal ──
   const reveals = document.querySelectorAll('.reveal');

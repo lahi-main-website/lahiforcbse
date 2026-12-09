@@ -35,29 +35,36 @@
       });
     });
   }
-  // ---- mobile resources dropdown ----
-  var mRes = document.querySelector('.mobile-nav-dropdown');
-  var mTog = document.querySelector('.mobile-dropdown-toggle');
-  if (mRes && mTog) {
+  // ---- mobile nav dropdowns (What We Offer, Resources) ----
+  document.querySelectorAll('.mobile-nav-dropdown').forEach(function (mRes) {
+    var mTog = mRes.querySelector('.mobile-dropdown-toggle');
+    if (!mTog) return;
     mTog.addEventListener('click', function () {
       var open = mRes.classList.toggle('is-open');
       mTog.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
-  }
-  // ---- desktop resources dropdown ----
-  var dd = document.getElementById('resources-dropdown');
-  var ddTog = dd && dd.querySelector('.dropdown-toggle');
-  if (dd && ddTog) {
+  });
+  // ---- desktop nav dropdowns ----
+  document.querySelectorAll('.nav-links .dropdown').forEach(function (dd) {
+    var ddTog = dd.querySelector('.dropdown-toggle');
+    if (!ddTog) return;
     ddTog.addEventListener('click', function (e) {
       e.stopPropagation();
+      document.querySelectorAll('.nav-links .dropdown.is-open').forEach(function (other) {
+        if (other === dd) return;
+        other.classList.remove('is-open');
+        var t = other.querySelector('.dropdown-toggle');
+        if (t) t.setAttribute('aria-expanded', 'false');
+      });
       var open = dd.classList.toggle('is-open');
       ddTog.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
-    document.addEventListener('click', function () {
+    document.addEventListener('click', function (e) {
+      if (dd.contains(e.target)) return;
       dd.classList.remove('is-open');
       ddTog.setAttribute('aria-expanded', 'false');
     });
-  }
+  });
   // ---- article: reading progress bar ----
   var progressBar = document.getElementById('reading-progress-bar');
   var articleBody = document.querySelector('.article-body');

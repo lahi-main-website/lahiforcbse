@@ -25,14 +25,14 @@
     </script>
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-2FQH5SQFW0"></script>
     <title>CSL Readiness Assessment | Lend A Hand India</title>
-    <meta name="description" content="Take the Composite Skill Lab (CSL) Readiness Assessment. Answer six quick questions and Lend A Hand India will share initial observations on infrastructure, student capacity, existing facilities and budgeting for your school's CSL." />
+    <meta name="description" content="Take the Composite Skill Lab (CSL) Readiness Assessment. Answer a few questions about your school, students and space, and Lend A Hand India will share initial observations on infrastructure, student capacity, existing facilities and budgeting for your school's CSL." />
     <meta name="robots" content="index,follow" />
     <link rel="canonical" href="https://lahiforschools.lendahandindia.org/readiness-assessment/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Lend A Hand India" />
     <meta property="og:locale" content="en_IN" />
     <meta property="og:title" content="CSL Readiness Assessment — Lend A Hand India" />
-    <meta property="og:description" content="Six quick questions to understand how ready your school is to set up a Composite Skill Lab." />
+    <meta property="og:description" content="A few quick questions to understand how ready your school is to set up a Composite Skill Lab." />
     <meta property="og:url" content="https://lahiforschools.lendahandindia.org/readiness-assessment/" />
     <meta property="og:image" content="https://lahiforschools.lendahandindia.org/assets/social/readiness-assessment-cover.jpg" />
     <meta property="og:image:alt" content="CSL Readiness Assessment: is your school ready for a Composite Skill Lab?" />
@@ -48,7 +48,7 @@
     />
     <link rel="stylesheet" href="../styles.css" />
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "@id": "https://lahiforschools.lendahandindia.org/#organization", "name": "Lend A Hand India", "url": "https://lahiforschools.lendahandindia.org/", "logo": "https://lahiforschools.lendahandindia.org/assets/logo-lahi.png", "description": "Lend A Hand India helps schools implement skill education aligned to NEP 2020 and CBSE, through teacher training, Composite Skill Labs, career guidance and internships.", "sameAs": ["https://www.lendahandindia.org", "https://www.youtube.com/@LendAHandIndia", "https://www.instagram.com/lendahandindia/", "https://www.facebook.com/lendahandindia/", "https://in.linkedin.com/company/lendahandindia"], "contactPoint": {"@type": "ContactPoint", "contactType": "customer support", "email": "schools@lendahandindia.org", "telephone": "+91-20-2563-0090"}}</script>
-    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://lahiforschools.lendahandindia.org/readiness-assessment/", "url": "https://lahiforschools.lendahandindia.org/readiness-assessment/", "name": "CSL Readiness Assessment", "description": "Take the Composite Skill Lab (CSL) Readiness Assessment. Answer six quick questions and Lend A Hand India will share initial observations on infrastructure, student capacity, existing facilities and budgeting for your school's CSL.", "inLanguage": "en-IN", "isPartOf": {"@type": "WebSite", "url": "https://lahiforschools.lendahandindia.org/", "name": "Lend A Hand India — Skill Education for CBSE Schools"}, "publisher": {"@id": "https://lahiforschools.lendahandindia.org/#organization"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://lahiforschools.lendahandindia.org/readiness-assessment/", "url": "https://lahiforschools.lendahandindia.org/readiness-assessment/", "name": "CSL Readiness Assessment", "description": "Take the Composite Skill Lab (CSL) Readiness Assessment. Answer a few questions about your school, students and space, and Lend A Hand India will share initial observations on infrastructure, student capacity, existing facilities and budgeting for your school's CSL.", "inLanguage": "en-IN", "isPartOf": {"@type": "WebSite", "url": "https://lahiforschools.lendahandindia.org/", "name": "Lend A Hand India — Skill Education for CBSE Schools"}, "publisher": {"@id": "https://lahiforschools.lendahandindia.org/#organization"}}</script>
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://lahiforschools.lendahandindia.org/"}, {"@type": "ListItem", "position": 2, "name": "CSL Readiness Assessment", "item": "https://lahiforschools.lendahandindia.org/readiness-assessment/"}]}</script>
   </head>
   <body class="ra-page">
@@ -165,7 +165,16 @@
       </a>
       <ul class="nav-links">
         <li><a href="../index.html#about">About Us</a></li>
-        <li><a href="../index.html#programmes">What We Offer</a></li>
+        <li class="dropdown" id="offer-dropdown">
+          <button class="dropdown-toggle" type="button" aria-expanded="false" aria-controls="offer-dropdown-menu">
+            What We Offer
+            <svg class="dropdown-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><use href="#direction-caret-down"></use></svg>
+          </button>
+          <ul class="dropdown-menu" id="offer-dropdown-menu">
+            <li><a href="../index.html#programmes">Our Programmes</a></li>
+            <li><a href="../composite-skill-lab/">Composite Skill Lab Set Up</a></li>
+          </ul>
+        </li>
         <li><a href="../index.html#partners">Partner Schools</a></li>
         <li class="dropdown" id="resources-dropdown">
           <button
@@ -202,7 +211,15 @@
     <!-- MOBILE NAV OVERLAY -->
     <div class="mobile-nav-overlay" id="mobile-nav">
       <a href="../index.html#about" class="mobile-nav-link">About Us</a>
-      <a href="../index.html#programmes" class="mobile-nav-link">What We Offer</a>
+      <div class="mobile-nav-dropdown">
+        <button class="mobile-nav-link mobile-dropdown-toggle" type="button" aria-expanded="false" aria-controls="mobile-offer-menu">
+          What We Offer <svg class="mobile-dropdown-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><use href="#direction-caret-down"></use></svg>
+        </button>
+        <div class="mobile-dropdown-menu" id="mobile-offer-menu">
+          <a href="../index.html#programmes" class="mobile-sub-nav-link">Our Programmes</a>
+          <a href="../composite-skill-lab/" class="mobile-sub-nav-link">Composite Skill Lab Set Up</a>
+        </div>
+      </div>
       <a href="../index.html#partners" class="mobile-nav-link">Partner Schools</a>
       <div class="mobile-nav-dropdown">
         <button
@@ -239,13 +256,14 @@
           </a>
           <div class="section-label">CSL Readiness Assessment</div>
           <h1 class="ra-title">Is your school ready for a <span class="it">Composite Skill Lab?</span></h1>
-          <p class="ra-lede">Based on the information shared, Lend A Hand India will help you understand:</p>
+          <p class="ra-lede">Answer a few questions about your school, students and space. Based on the information shared, Lend A Hand India will help you understand:</p>
           <ul class="ra-benefits">
             <li>Infrastructure suitability for setting up a Composite Skill Lab.</li>
             <li>Potential student capacity and lab utilisation.</li>
             <li>Opportunities to integrate existing facilities and initiatives.</li>
             <li>Key considerations for planning and budgeting your CSL.</li>
           </ul>
+          <p class="ra-lede ra-reassure">There are no right or wrong answers. Choose “Not sure” wherever you need to, and our team will help you work it out.</p>
           <ol class="ra-steps" aria-label="Assessment sections">
             <li data-step-link="1"><span class="ra-steps-num">1</span><span class="ra-steps-text">Understanding your school</span></li>
             <li data-step-link="2"><span class="ra-steps-num">2</span><span class="ra-steps-text">Student and infrastructure readiness</span></li>
@@ -307,18 +325,19 @@
               <h2 class="ra-step-title" id="ra-step-2-title" tabindex="-1"><span class="ra-step-kicker">Section 2</span>Student and infrastructure readiness</h2>
 
               <fieldset class="ra-q" data-required="radio" data-name="batchSize">
-                <legend class="ra-q-title"><span class="ra-q-num">Q3</span>What would be the expected number of students per lab batch?</legend>
+                <legend class="ra-q-title"><span class="ra-q-num">Q3</span>How many students would attend one lab session together?</legend>
+                <p class="ra-q-help">Usually one class or section. Tools and equipment are planned for this number.</p>
                 <div class="ra-options">
-                  <label class="ra-option"><input type="radio" name="batchSize" value="20–30" /><span class="ra-option-box"><span class="ra-option-mark"></span>20–30</span></label>
+                  <label class="ra-option"><input type="radio" name="batchSize" value="Up to 25" /><span class="ra-option-box"><span class="ra-option-mark"></span>Up to 25</span></label>
+                  <label class="ra-option"><input type="radio" name="batchSize" value="26–30" /><span class="ra-option-box"><span class="ra-option-mark"></span>26–30</span></label>
                   <label class="ra-option"><input type="radio" name="batchSize" value="31–40" /><span class="ra-option-box"><span class="ra-option-mark"></span>31–40</span></label>
-                  <label class="ra-option"><input type="radio" name="batchSize" value="41–50" /><span class="ra-option-box"><span class="ra-option-mark"></span>41–50</span></label>
-                  <label class="ra-option"><input type="radio" name="batchSize" value="More than 50" /><span class="ra-option-box"><span class="ra-option-mark"></span>More than 50</span></label>
+                  <label class="ra-option"><input type="radio" name="batchSize" value="More than 40" /><span class="ra-option-box"><span class="ra-option-mark"></span>More than 40</span></label>
                 </div>
                 <p class="ra-error" role="alert"></p>
               </fieldset>
 
               <fieldset class="ra-q" data-required="radio" data-name="space">
-                <legend class="ra-q-title"><span class="ra-q-num">Q4</span>What is the current availability of dedicated space for setting up a Composite Skill Lab?</legend>
+                <legend class="ra-q-title"><span class="ra-q-num">Q4</span>What space is available for setting up the Composite Skill Lab?</legend>
                 <div class="ra-options ra-options--stack">
                   <label class="ra-option"><input type="radio" name="space" value="One room of approximately 400 sq. ft." /><span class="ra-option-box"><span class="ra-option-mark"></span>One room of approximately 400 sq. ft.</span></label>
                   <label class="ra-option"><input type="radio" name="space" value="Two rooms of approximately 400 sq. ft. each" /><span class="ra-option-box"><span class="ra-option-mark"></span>Two rooms of approximately 400 sq. ft. each</span></label>
@@ -328,15 +347,29 @@
                 </div>
                 <p class="ra-error" role="alert"></p>
               </fieldset>
+
+              <fieldset class="ra-q" data-required="checkbox" data-name="spaceFeatures" data-none-label="Not sure yet">
+                <legend class="ra-q-title"><span class="ra-q-num">Q5</span>Which of these does the space have?</legend>
+                <p class="ra-q-help">These tell us which skill areas the space can support: for example, water for food processing and plumbing, sockets for electrical work, and outdoor space for gardening. <strong>Select all that apply.</strong></p>
+                <div class="ra-options">
+                  <label class="ra-option ra-option--check"><input type="checkbox" name="spaceFeatures" value="It is on the ground floor" /><span class="ra-option-box"><span class="ra-option-mark"></span>It is on the ground floor</span></label>
+                  <label class="ra-option ra-option--check"><input type="checkbox" name="spaceFeatures" value="A tap or sink in or near the room" /><span class="ra-option-box"><span class="ra-option-mark"></span>A tap or sink in or near the room</span></label>
+                  <label class="ra-option ra-option--check"><input type="checkbox" name="spaceFeatures" value="6 or more electrical sockets" /><span class="ra-option-box"><span class="ra-option-mark"></span>6 or more electrical sockets</span></label>
+                  <label class="ra-option ra-option--check"><input type="checkbox" name="spaceFeatures" value="Open ground or an accessible terrace nearby" /><span class="ra-option-box"><span class="ra-option-mark"></span>Open ground or an accessible terrace nearby</span></label>
+                  <label class="ra-option ra-option--check"><input type="checkbox" name="spaceFeatures" value="Windows or an exhaust fan for ventilation" /><span class="ra-option-box"><span class="ra-option-mark"></span>Windows or an exhaust fan for ventilation</span></label>
+                  <label class="ra-option ra-option--check"><input type="checkbox" name="spaceFeatures" value="Not sure yet" data-exclusive /><span class="ra-option-box"><span class="ra-option-mark"></span>Not sure yet</span></label>
+                </div>
+                <p class="ra-error" role="alert"></p>
+              </fieldset>
             </section>
 
             <!-- Section 3 -->
             <section class="ra-step" data-step="3" aria-labelledby="ra-step-3-title" hidden>
               <h2 class="ra-step-title" id="ra-step-3-title" tabindex="-1"><span class="ra-step-kicker">Section 3</span>Existing initiatives</h2>
 
-              <fieldset class="ra-q" data-required="checkbox" data-name="initiatives">
-                <legend class="ra-q-title"><span class="ra-q-num">Q5</span>Does your school currently have any of the following facilities or initiatives?</legend>
-                <p class="ra-q-help">This helps us understand your school's existing resources and identify opportunities for integration rather than duplication. <strong>Select all that apply.</strong></p>
+              <fieldset class="ra-q" data-required="checkbox" data-name="initiatives" data-none-label="None of the above">
+                <legend class="ra-q-title"><span class="ra-q-num">Q6</span>Does your school currently have any of the following facilities or initiatives?</legend>
+                <p class="ra-q-help">This helps us understand your existing resources and find opportunities for integration rather than duplication. <strong>Select all that apply.</strong></p>
                 <div class="ra-options">
                   <label class="ra-option ra-option--check"><input type="checkbox" name="initiatives" value="Atal Tinkering Lab (ATL)" /><span class="ra-option-box"><span class="ra-option-mark"></span>Atal Tinkering Lab (ATL)</span></label>
                   <label class="ra-option ra-option--check"><input type="checkbox" name="initiatives" value="Robotics and AI Lab" /><span class="ra-option-box"><span class="ra-option-mark"></span>Robotics and AI Lab</span></label>
@@ -347,6 +380,23 @@
                 </div>
                 <p class="ra-error" role="alert"></p>
               </fieldset>
+
+              <fieldset class="ra-q" data-required="checkbox" data-name="skillAreas" data-none-label="Not sure yet">
+                <legend class="ra-q-title"><span class="ra-q-num">Q7</span>Which skill areas interest your school?</legend>
+                <p class="ra-q-help">Most schools start with two or three. We will help you choose based on your space and students. <strong>Select all that apply.</strong></p>
+                <div class="ra-options">
+                  <label class="ra-option ra-option--check"><input type="checkbox" name="skillAreas" value="Agriculture (rooftop gardening or precision farming)" /><span class="ra-option-box"><span class="ra-option-mark"></span>Agriculture (rooftop gardening or precision farming)</span></label>
+                  <label class="ra-option ra-option--check"><input type="checkbox" name="skillAreas" value="Apparel" /><span class="ra-option-box"><span class="ra-option-mark"></span>Apparel</span></label>
+                  <label class="ra-option ra-option--check"><input type="checkbox" name="skillAreas" value="Healthcare" /><span class="ra-option-box"><span class="ra-option-mark"></span>Healthcare</span></label>
+                  <label class="ra-option ra-option--check"><input type="checkbox" name="skillAreas" value="Electrical" /><span class="ra-option-box"><span class="ra-option-mark"></span>Electrical</span></label>
+                  <label class="ra-option ra-option--check"><input type="checkbox" name="skillAreas" value="Plumbing" /><span class="ra-option-box"><span class="ra-option-mark"></span>Plumbing</span></label>
+                  <label class="ra-option ra-option--check"><input type="checkbox" name="skillAreas" value="Carpentry" /><span class="ra-option-box"><span class="ra-option-mark"></span>Carpentry</span></label>
+                  <label class="ra-option ra-option--check"><input type="checkbox" name="skillAreas" value="Food processing" /><span class="ra-option-box"><span class="ra-option-mark"></span>Food processing</span></label>
+                  <label class="ra-option ra-option--check"><input type="checkbox" name="skillAreas" value="Mechatronics" /><span class="ra-option-box"><span class="ra-option-mark"></span>Mechatronics</span></label>
+                  <label class="ra-option ra-option--check"><input type="checkbox" name="skillAreas" value="Not sure yet" data-exclusive /><span class="ra-option-box"><span class="ra-option-mark"></span>Not sure yet</span></label>
+                </div>
+                <p class="ra-error" role="alert"></p>
+              </fieldset>
             </section>
 
             <!-- Section 4 -->
@@ -354,13 +404,13 @@
               <h2 class="ra-step-title" id="ra-step-4-title" tabindex="-1"><span class="ra-step-kicker">Section 4</span>Financial readiness</h2>
 
               <fieldset class="ra-q" data-required="radio" data-name="budgetStage">
-                <legend class="ra-q-title"><span class="ra-q-num">Q6</span>Where does your school currently stand in the CSL budget approval process?</legend>
+                <legend class="ra-q-title"><span class="ra-q-num">Q8</span>Where does your school currently stand in the CSL budget approval process?</legend>
                 <div class="ra-options ra-options--stack">
-                  <label class="ra-option"><input type="radio" name="budgetStage" value="Budget approved – Ready to explore implementation." /><span class="ra-option-box"><span class="ra-option-mark"></span>Budget approved – Ready to explore implementation.</span></label>
-                  <label class="ra-option"><input type="radio" name="budgetStage" value="Budget under discussion with management/trustees." /><span class="ra-option-box"><span class="ra-option-mark"></span>Budget under discussion with management/trustees.</span></label>
-                  <label class="ra-option"><input type="radio" name="budgetStage" value="Preparing a budget proposal for approval." /><span class="ra-option-box"><span class="ra-option-mark"></span>Preparing a budget proposal for approval.</span></label>
-                  <label class="ra-option"><input type="radio" name="budgetStage" value="Exploring options and understanding the investment required." /><span class="ra-option-box"><span class="ra-option-mark"></span>Exploring options and understanding the investment required.</span></label>
-                  <label class="ra-option"><input type="radio" name="budgetStage" value="Not yet initiated." /><span class="ra-option-box"><span class="ra-option-mark"></span>Not yet initiated.</span></label>
+                  <label class="ra-option"><input type="radio" name="budgetStage" value="Budget approved: ready to explore implementation" /><span class="ra-option-box"><span class="ra-option-mark"></span>Budget approved: ready to explore implementation</span></label>
+                  <label class="ra-option"><input type="radio" name="budgetStage" value="Budget under discussion with management/trustees" /><span class="ra-option-box"><span class="ra-option-mark"></span>Budget under discussion with management/trustees</span></label>
+                  <label class="ra-option"><input type="radio" name="budgetStage" value="Preparing a budget proposal for approval" /><span class="ra-option-box"><span class="ra-option-mark"></span>Preparing a budget proposal for approval</span></label>
+                  <label class="ra-option"><input type="radio" name="budgetStage" value="Exploring options and understanding the investment required" /><span class="ra-option-box"><span class="ra-option-mark"></span>Exploring options and understanding the investment required</span></label>
+                  <label class="ra-option"><input type="radio" name="budgetStage" value="Not yet initiated" /><span class="ra-option-box"><span class="ra-option-mark"></span>Not yet initiated</span></label>
                 </div>
                 <p class="ra-error" role="alert"></p>
               </fieldset>
@@ -430,6 +480,14 @@
                   <span class="ra-consent-box" aria-hidden="true"></span>
                   <span>I'm comfortable being contacted by Lend A Hand India via WhatsApp for faster follow-ups.</span>
                 </label>
+                <div class="ra-field ra-field--full ra-consent-field" data-required-check>
+                  <label class="ra-consent ra-consent--required">
+                    <input type="checkbox" name="dataConsent" value="Yes" />
+                    <span class="ra-consent-box" aria-hidden="true"></span>
+                    <span>I agree that Lend A Hand India may use these details to prepare my school's readiness assessment and contact me about it. <span class="ra-req" aria-hidden="true">*</span></span>
+                  </label>
+                  <p class="ra-error" role="alert"></p>
+                </div>
                 <!-- spam trap: real visitors never see or fill this -->
                 <div class="ra-hp" aria-hidden="true">
                   <label for="ra-website">Website</label>
@@ -514,6 +572,7 @@
 </footer>
 
     <script src="../analytics.js"></script>
+    <script src="../nav-active.js"></script>
   <script src="../blog/blog.js"></script>
     <script src="./assessment.js"></script>
   </body>

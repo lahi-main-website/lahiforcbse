@@ -8,7 +8,8 @@
   // After adding doPost to google-apps-script.js, publish a NEW VERSION of that
   // deployment so this URL starts accepting submissions.
   var SUBMIT_URL = 'https://script.google.com/macros/s/AKfycbwdHXBfLPtdxupQVBr6NtZtQQHdt9cMkIX2xi1bqyoaWQdaMSPxZ1P82k8EcgJAiQQy/exec';
-  var DRAFT_KEY = 'lahi-csl-readiness-draft-v1';
+  var DRAFT_KEY = 'lahi-csl-readiness-draft-v2'; // v2: questionnaire of Dec 2026 (Q1–Q8)
+  var MULTI_KEYS = ['spaceFeatures', 'initiatives', 'skillAreas'];
   var STEP_NAMES = [
     'Understanding your school',
     'Student and infrastructure readiness',
@@ -72,7 +73,7 @@
       var msg = '';
       if (!checked.length) {
         msg = q.getAttribute('data-required') === 'checkbox'
-          ? 'Please select at least one option (or “None of the above”).'
+          ? 'Please select at least one option' + (q.getAttribute('data-none-label') ? ' (or “' + q.getAttribute('data-none-label') + '”).' : '.')
           : 'Please choose an option to continue.';
       } else {
         // "Other" needs a value when its reveal field is shown
@@ -81,6 +82,13 @@
       }
       setError(q, msg);
       if (msg && !firstInvalid) firstInvalid = q.querySelector('input');
+    });
+
+    el.querySelectorAll('[data-required-check]').forEach(function (field) {
+      var box = field.querySelector('input[type="checkbox"]');
+      var msg = box && !box.checked ? 'Please tick this box to continue.' : '';
+      setError(field, msg);
+      if (msg && !firstInvalid) firstInvalid = box;
     });
 
     el.querySelectorAll('.ra-field').forEach(function (field) {
@@ -196,6 +204,8 @@
     }
 
     if (q && q.classList.contains('has-error')) setError(q, '');
+    var requiredCheck = t.closest('[data-required-check]');
+    if (requiredCheck && t.checked) setError(requiredCheck, '');
     saveDraft();
   });
 
@@ -224,14 +234,15 @@
     var fd = new FormData(form);
     var data = {};
     fd.forEach(function (value, key) {
-      if (key === 'initiatives') {
-        (data.initiatives = data.initiatives || []).push(value);
+      if (MULTI_KEYS.indexOf(key) !== -1) {
+        (data[key] = data[key] || []).push(value);
       } else {
         data[key] = typeof value === 'string' ? value.trim() : value;
       }
     });
-    data.initiatives = data.initiatives || [];
+    MULTI_KEYS.forEach(function (k) { data[k] = data[k] || []; });
     data.whatsappConsent = data.whatsappConsent === 'Yes' ? 'Yes' : 'No';
+    data.dataConsent = data.dataConsent === 'Yes' ? 'Yes' : 'No';
     return data;
   }
 
@@ -301,7 +312,9 @@
       strength: data.strength,
       batchSize: data.batchSize,
       space: data.space,
+      spaceFeatures: data.spaceFeatures,
       initiatives: data.initiatives,
+      skillAreas: data.skillAreas,
       budgetStage: data.budgetStage,
       fullName: data.fullName,
       school: data.school,
@@ -312,6 +325,7 @@
       email: data.email,
       heardFrom: data.heardFrom === 'Other' && data.heardFromOther ? 'Other: ' + data.heardFromOther : (data.heardFrom || ''),
       whatsappConsent: data.whatsappConsent,
+      dataConsent: data.dataConsent,
       page: window.location.href,
       submittedAt: new Date().toISOString()
     };

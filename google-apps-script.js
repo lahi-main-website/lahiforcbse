@@ -156,6 +156,10 @@ function testAPI() {
  *  TEST: run testReadinessSubmission() from the editor; check the sheet and inbox.
  */
 
+// Google Sheet that stores the form responses. Paste the ID of the dedicated responses sheet here
+// (the long code in its URL: docs.google.com/spreadsheets/d/<THIS PART>/edit). If left as-is,
+// responses go to a "Readiness Assessment" tab in the CMS sheet (SPREADSHEET_ID) instead.
+const READINESS_SPREADSHEET_ID = 'PASTE_RESPONSES_SHEET_ID_HERE';
 const READINESS_SHEET = 'Readiness Assessment';
 const NOTIFY_EMAIL = 'schools@lendahandindia.org'; // set to '' to stop team notifications
 const READINESS_COLUMNS = [
@@ -168,12 +172,15 @@ const READINESS_COLUMNS = [
   ['phone', 'Phone / WhatsApp'],
   ['email', 'Email'],
   ['whatsappConsent', 'WhatsApp OK'],
+  ['dataConsent', 'Data Use Consent'],
   ['board', 'Q1 Board'],
   ['strength', 'Q2 Student Strength'],
-  ['batchSize', 'Q3 Students per Batch'],
+  ['batchSize', 'Q3 Students per Session'],
   ['space', 'Q4 Space Available'],
-  ['initiatives', 'Q5 Existing Initiatives'],
-  ['budgetStage', 'Q6 Budget Stage'],
+  ['spaceFeatures', 'Q5 Space Features'],
+  ['initiatives', 'Q6 Existing Initiatives'],
+  ['skillAreas', 'Q7 Skill Areas of Interest'],
+  ['budgetStage', 'Q8 Budget Stage'],
   ['heardFrom', 'Heard About Us'],
   ['page', 'Page']
 ];
@@ -183,6 +190,7 @@ function doPost(e) {
     const data = JSON.parse((e && e.postData && e.postData.contents) || '{}');
     if (data.type !== 'readiness-assessment') return jsonOut({ ok: false, error: 'Unknown form' });
     if (data.website) return jsonOut({ ok: true }); // spam trap filled — drop silently
+    if (data.dataConsent !== 'Yes') return jsonOut({ ok: false, error: 'Consent not given' });
 
     const email = String(data.email || '').trim();
     const name = String(data.fullName || '').trim();
@@ -204,14 +212,7 @@ function saveReadinessRow(data) {
   const lock = LockService.getScriptLock();
   lock.waitLock(20000);
   try {
-    const ss = SpreadsheetApp.openById(SPREADSHEET_ID);
-    let sheet = ss.getSheetByName(READINESS_SHEET);
-    if (!sheet) {
-      sheet = ss.insertSheet(READINESS_SHEET);
-      sheet.appendRow(READINESS_COLUMNS.map(c => c[1]));
-      sheet.setFrozenRows(1);
-      sheet.getRange(1, 1, 1, READINESS_COLUMNS.length).setFontWeight('bold');
-    }
+    const sheet = getReadinessSheet();
     const row = READINESS_COLUMNS.map(([key]) => {
       let v = data[key];
       if (key === 'submittedAt') v = new Date();
@@ -227,6 +228,41 @@ function saveReadinessRow(data) {
   } finally {
     lock.releaseLock();
   }
+}
+
+function readinessSpreadsheetId() {
+  return /^PASTE_/.test(READINESS_SPREADSHEET_ID) ? SPREADSHEET_ID : READINESS_SPREADSHEET_ID;
+}
+
+/** Returns the responses tab, creating it with a formatted header row if it doesn't exist yet. */
+function getReadinessSheet() {
+  const ss = SpreadsheetApp.openById(readinessSpreadsheetId());
+  const sheet = ss.getSheetByName(READINESS_SHEET) || ss.insertSheet(READINESS_SHEET);
+  // (Re)create the heading row if it's missing — e.g. a new tab, or row 1 was deleted by hand.
+  const firstCell = sheet.getLastRow() > 0 ? String(sheet.getRange(1, 1).getValue()).trim() : '';
+  if (firstCell !== READINESS_COLUMNS[0][1]) {
+    if (sheet.getLastRow() > 0) sheet.insertRowBefore(1);  // keep any existing answers below the headings
+    const header = sheet.getRange(1, 1, 1, READINESS_COLUMNS.length);
+    header.setValues([READINESS_COLUMNS.map(c => c[1])])
+      .setFontWeight('bold').setBackground('#894b07').setFontColor('#ffffff').setWrap(true);
+    sheet.setFrozenRows(1);
+    sheet.getRange('A:A').setNumberFormat('dd mmm yyyy, hh:mm');  // Submitted At
+    sheet.getRange('G:G').setNumberFormat('@');                   // phone numbers as text
+    sheet.setColumnWidths(1, READINESS_COLUMNS.length, 180);
+  }
+  return sheet;
+}
+
+/**
+ * ONE-TIME SETUP — run from the editor after pasting READINESS_SPREADSHEET_ID.
+ * Creates and formats the "Readiness Assessment" tab, then logs the sheet's link.
+ */
+function setupReadinessSheet() {
+  const sheet = getReadinessSheet();
+  const ss = sheet.getParent();
+  const blank = ss.getSheets().find(s => s.getName() !== READINESS_SHEET && s.getLastRow() === 0 && /^(Sheet1|Sheet 1)$/.test(s.getName()));
+  if (blank) ss.deleteSheet(blank);  // remove the empty default tab of a new spreadsheet
+  Logger.log('Responses will be saved to "' + READINESS_SHEET + '" in: ' + ss.getUrl());
 }
 
 /** Builds the confirmation email (shared by the real send and the preview). */
@@ -306,7 +342,9 @@ function testReadinessSubmission() {
     school: 'Test School', state: 'Maharashtra', city: 'Pune', phone: '9800000000',
     email: Session.getActiveUser().getEmail(), whatsappConsent: 'Yes', board: 'CBSE',
     strength: '500–1,000', batchSize: '31–40', space: 'One room of approximately 400 sq. ft.',
-    initiatives: ['Computer/IT Lab'], budgetStage: 'Preparing a budget proposal for approval.',
+    spaceFeatures: ['It is on the ground floor'], initiatives: ['Computer/IT Lab'],
+    skillAreas: ['Electrical', 'Food processing'], dataConsent: 'Yes',
+    budgetStage: 'Preparing a budget proposal for approval',
     heardFrom: 'Google Search', page: 'test'
   };
   const res = doPost({ postData: { contents: JSON.stringify(sample) } });
