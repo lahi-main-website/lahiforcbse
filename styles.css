@@ -8862,3 +8862,12 @@ html.has-topbar {
   .nav-links > li > a::after,
   .nav-links .dropdown-toggle::after { transition: none; }
 }
+
+/* Six nav items + two CTAs: tighten spacing just above the mobile breakpoint */
+@media (min-width: 1081px) and (max-width: 1180px) {
+  .nav-links { gap: 10px; }
+  .nav-links a, .dropdown-toggle { font-size: 0.79rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .csl-guide-sheets img, .csl-inline-arrow { transition: none; }
+}
