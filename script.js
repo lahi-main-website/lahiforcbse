@@ -596,6 +596,8 @@ function setDirectionIcon(icon, direction, family) {
     document.getElementById('form-container').style.display = 'none';
     document.getElementById('success-msg').style.display = 'block';
     if (window.lahiTrack) window.lahiTrack('generate_lead', { form_name: 'register_interest', interest: interest || '(not set)' });
+    // Details shared: the Composite Skill Lab page's guide downloads won't ask again.
+    try { localStorage.setItem('lahi-csl-guide-unlocked-v1', '1'); } catch (e) { /* storage blocked */ }
   }
 
 // ══════════════════════════════════════════════════════════════

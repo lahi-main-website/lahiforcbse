@@ -63,6 +63,8 @@
   document.addEventListener('click', function (e) {
     var el = e.target.closest && e.target.closest('a, button, [data-gtag-label]');
     if (!el) return;
+    // Gated downloads (Composite Skill Lab page) report their own events once the details are in.
+    if (el.hasAttribute('data-gate') || el.hasAttribute('data-no-auto-track')) return;
     var href = el.tagName === 'A' ? (el.getAttribute('href') || '') : '';
 
     if (href && CALENDAR_RE.test(href)) {
