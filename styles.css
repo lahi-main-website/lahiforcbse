@@ -8995,6 +8995,26 @@ html.has-topbar {
   .csl-guide-sheets img, .csl-inline-arrow { transition: none; }
 }
 
+/* Implementation & Monitoring card: two images that take turns */
+.programme-card-img--swap { background: #fff; }
+.programme-card-img--swap img { position: absolute; inset: 0; }
+.programme-card-img--swap .swap-a { object-fit: contain; }
+.programme-card-img--swap .swap-b { object-fit: cover; opacity: 0; animation: programme-swap 10s ease-in-out infinite; }
+@keyframes programme-swap {
+  0%, 42% { opacity: 0; }
+  50%, 92% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@media (max-width: 600px) {
+  .programme-card-img.programme-card-img--swap { aspect-ratio: 16 / 10; height: auto; }
+  .programme-card-img--swap img { height: 100%; }
+  .programme-card-img--swap .swap-a { object-fit: contain; }
+  .programme-card-img--swap .swap-b { object-fit: cover; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .programme-card-img--swap .swap-b { animation: none; opacity: 0; }
+}
+
 /* Blog link previews (blog/blog.js): a post's card shown by the pointer */
 .link-preview {
   position: fixed; z-index: 1200; top: 0; left: 0; width: 320px;
