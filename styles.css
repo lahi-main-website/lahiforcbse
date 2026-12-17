@@ -9035,3 +9035,15 @@ html.has-topbar {
 }
 .link-preview-cta { font-size: 0.8rem; font-weight: 700; color: var(--teal); }
 @media (prefers-reduced-motion: reduce) { .link-preview { transition: none; transform: none; } }
+
+/* CSL page: links to CBSE's skill subject lists (replaces the 13-sectors expander) */
+.csl-subjects { padding: 14px 18px 16px; }
+.csl-subjects > p { margin: 0 0 10px; color: var(--ink); font-size: 0.95rem; line-height: 1.6; }
+.csl-subjects-links { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 10px; }
+.csl-subjects-links a {
+  display: inline-flex; align-items: center; min-height: 40px; padding: 8px 14px; border-radius: 100px;
+  border: 1px solid var(--border); background: var(--cream); color: var(--teal); font-weight: 600; font-size: 0.88rem; text-decoration: none;
+}
+.csl-subjects-links a:hover { border-color: var(--teal); }
+.csl-subjects-links a:focus-visible { outline: 3px solid var(--saffron); outline-offset: 2px; }
+@media (max-width: 640px) { .csl-subjects-links a { width: 100%; } }
