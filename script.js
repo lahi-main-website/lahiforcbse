@@ -14,8 +14,7 @@ function setDirectionIcon(icon, direction, family) {
   const hamburger = document.getElementById('hamburger');
   const mobileNav = document.getElementById('mobile-nav');
   const mobileLinks = document.querySelectorAll('.mobile-nav-overlay a');
-  const mobileResources = document.querySelector('.mobile-nav-dropdown');
-  const mobileResourcesToggle = document.querySelector('.mobile-dropdown-toggle');
+  const mobileDropdowns = document.querySelectorAll('.mobile-nav-dropdown');
   const mobileHeaderCta = document.querySelector('.mobile-header-cta');
   const responsiveRegisterCtas = document.querySelectorAll('[data-responsive-register-cta]');
   const mobileRegisterTarget = window.matchMedia('(max-width: 860px)');
@@ -38,11 +37,15 @@ function setDirectionIcon(icon, direction, family) {
     hamburger.setAttribute('aria-expanded', 'false');
     mobileNav.classList.remove('open');
     document.body.style.overflow = '';
-    if (mobileResources && mobileResourcesToggle) {
-      mobileResources.classList.remove('is-open');
-      mobileResourcesToggle.setAttribute('aria-expanded', 'false');
-      setDirectionIcon(mobileResourcesToggle.querySelector('.mobile-dropdown-chevron'), 'down', 'caret');
-    }
+    mobileDropdowns.forEach(dropdown => setMobileDropdown(dropdown, false));
+  }
+
+  function setMobileDropdown(dropdown, open) {
+    const toggle = dropdown.querySelector('.mobile-dropdown-toggle');
+    if (!toggle) return;
+    dropdown.classList.toggle('is-open', open);
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    setDirectionIcon(toggle.querySelector('.mobile-dropdown-chevron'), open ? 'up' : 'down', 'caret');
   }
  
   hamburger.addEventListener('click', () => {
@@ -60,53 +63,52 @@ function setDirectionIcon(icon, direction, family) {
     mobileHeaderCta.addEventListener('click', closeMobileNav);
   }
 
-  if (mobileResources && mobileResourcesToggle) {
-    mobileResourcesToggle.addEventListener('click', () => {
-      const isOpen = mobileResources.classList.toggle('is-open');
-      mobileResourcesToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-      setDirectionIcon(mobileResourcesToggle.querySelector('.mobile-dropdown-chevron'), isOpen ? 'up' : 'down', 'caret');
-    });
-  }
+  mobileDropdowns.forEach(dropdown => {
+    const toggle = dropdown.querySelector('.mobile-dropdown-toggle');
+    if (!toggle) return;
+    toggle.addEventListener('click', () => setMobileDropdown(dropdown, !dropdown.classList.contains('is-open')));
+  });
 
-  // ── Resources dropdown ──
-  const resourcesDropdown = document.getElementById('resources-dropdown');
-  const resourcesToggle = resourcesDropdown && resourcesDropdown.querySelector('.dropdown-toggle');
-
-  function setResourcesDropdown(open) {
-    if (!resourcesDropdown || !resourcesToggle) return;
-    resourcesDropdown.classList.toggle('is-open', open);
-    resourcesToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-    setDirectionIcon(resourcesToggle.querySelector('.dropdown-chevron'), open ? 'up' : 'down', 'caret');
-  }
-
-  if (resourcesDropdown && resourcesToggle) {
-    resourcesToggle.addEventListener('click', (event) => {
+  // ── Desktop nav dropdowns (What We Offer, Resources) ──
+  document.querySelectorAll('.nav-links .dropdown').forEach(dropdown => {
+    const toggle = dropdown.querySelector('.dropdown-toggle');
+    if (!toggle) return;
+    const setOpen = (open) => {
+      dropdown.classList.toggle('is-open', open);
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      setDirectionIcon(toggle.querySelector('.dropdown-chevron'), open ? 'up' : 'down', 'caret');
+    };
+    dropdown._setOpen = setOpen;
+    toggle.addEventListener('click', (event) => {
       event.stopPropagation();
-      setResourcesDropdown(!resourcesDropdown.classList.contains('is-open'));
+      const willOpen = !dropdown.classList.contains('is-open');
+      // only one menu open at a time
+      document.querySelectorAll('.nav-links .dropdown.is-open').forEach(other => {
+        if (other !== dropdown && other._setOpen) other._setOpen(false);
+      });
+      setOpen(willOpen);
     });
-    resourcesDropdown.addEventListener('mouseenter', () => setResourcesDropdown(true));
-    resourcesDropdown.addEventListener('mouseleave', () => {
-      if (!resourcesDropdown.contains(document.activeElement)) setResourcesDropdown(false);
+    dropdown.addEventListener('mouseenter', () => setOpen(true));
+    dropdown.addEventListener('mouseleave', () => {
+      if (!dropdown.contains(document.activeElement)) setOpen(false);
     });
-    resourcesDropdown.addEventListener('focusin', () => setResourcesDropdown(true));
-    resourcesDropdown.addEventListener('focusout', () => {
+    dropdown.addEventListener('focusin', () => setOpen(true));
+    dropdown.addEventListener('focusout', () => {
       setTimeout(() => {
-        if (!resourcesDropdown.contains(document.activeElement)) setResourcesDropdown(false);
+        if (!dropdown.contains(document.activeElement)) setOpen(false);
       }, 0);
     });
-    resourcesDropdown.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => setResourcesDropdown(false));
-    });
+    dropdown.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setOpen(false)));
     document.addEventListener('click', (event) => {
-      if (!resourcesDropdown.contains(event.target)) setResourcesDropdown(false);
+      if (!dropdown.contains(event.target)) setOpen(false);
     });
-    resourcesDropdown.addEventListener('keydown', (event) => {
+    dropdown.addEventListener('keydown', (event) => {
       if (event.key === 'Escape') {
-        setResourcesDropdown(false);
-        resourcesToggle.focus();
+        setOpen(false);
+        toggle.focus();
       }
     });
-  }
+  });
 
   // ── Scroll reveal ──
   const reveals = document.querySelectorAll('.reveal');
@@ -243,39 +245,39 @@ function setDirectionIcon(icon, direction, family) {
 
   // ── Partner Schools marquee, tooltip, and logo modal ──
   const partnerSchools = [
-    { name: 'ARISE International School', logo: 'arise-international-school.jpeg' },
-    { name: "BUD'S International School", logo: 'buds-international-school.jpeg' },
-    { name: 'CKMNSS School, Chalakudy', logo: 'ckmnss-school-chalakudy.jpeg' },
-    { name: 'Dnyanada English Medium School', logo: 'dhyandarpan-english-school.jpeg' },
-    { name: 'GG International School', logo: 'gg-international-school.png' },
-    { name: 'Golden Jubilee School, Jalna', logo: 'golden-jubilee-school.jpeg' },
-    { name: 'Gurukul English Medium School', logo: 'gurukul-english-medium-school.jpeg' },
-    { name: 'Hadas CBSE School, Nagpur', logo: 'hadas-cbse-school.jpeg' },
-    { name: 'Lakhotiya Bhutada High School', logo: 'lakhotiya-bhutada-highschool.jpeg' },
-    { name: 'Loyola Academy', logo: 'loyola-school.jpeg' },
-    { name: 'Nashik Cambridge School', logo: 'nashik-cambridge-school.png' },
-    { name: 'Global International School and Junior College, Nashik', logo: 'global-international-school-nashik.png' },
-    { name: 'GEMS English Medium School, Nashik', logo: 'gems-english-medium-school-nashik.png' },
-    { name: 'St. Vincent Pallotti School, Nashik', logo: 'st-vincent-pallotti-school-nashik.png' },
-    { name: 'Wisdom High International School, Nashik', logo: 'wisdom-high-international-school-nashik.png' },
-    { name: 'Delhi Public School, Nashik', logo: 'delhi-public-school-nashik.png' },
-    { name: 'Vidya Vikas International School, Malegaon', logo: 'vidya-vikas-international-school-malegaon.png' },
-    { name: 'Peevees Public School', logo: 'peevees-public-school.png' },
-    { name: 'PK Foundation School', logo: 'pk-international-school.png' },
-    { name: 'Radiance International School', logo: 'radiance-international-school.png' },
-    { name: 'Shreemant Shivajiraje School', logo: 'shreemant-shivajiraje-school.png' },
-    { name: "St. Xavier's School, Pune", logo: 'st-xaviers-school.png' },
-    { name: 'Sumati Balwan School', logo: 'sumati-balwan-school.jpeg' },
-    { name: 'Thanekar International School', logo: 'thanekar-international-school.jpeg' },
-    { name: 'Vidyavalley International School', logo: 'vidyavalley-international-school.jpeg' },
-    { name: 'Vikhe Patil Memorial School', logo: 'vikhe-patil-memorial-school.jpeg' },
-    { name: 'VPDCPS School', logo: 'vpdcps-school.png' },
-    { name: 'Little Blossoms School, Nashik', logo: 'little-blossoms-school-nashik.png' },
-    { name: 'Clifford International School, Nashik', logo: 'clifford-international-school-nashik.png' },
-    { name: 'New Grace Academy, Nashik', logo: 'new-grace-academy-nashik.png' },
-    { name: 'SRN Mehta CBSE School, Kalburgi', logo: 'srn-mehta-cbse-school-kalburgi.png' },
-    { name: "St. Joseph's Convent Senior Secondary School, Jalgaon", logo: 'st-josephs-convent-school-jalgaon.png' },
-    { name: 'The Knowledge Habitat, Pune', logo: 'the-knowledge-habitat-pune.png' }
+    { name: 'ARISE International School', logo: 'arise-international-school.webp' },
+    { name: "BUD'S International School", logo: 'buds-international-school.webp' },
+    { name: 'CKMNSS School, Chalakudy', logo: 'ckmnss-school-chalakudy.webp' },
+    { name: 'Dnyanada English Medium School', logo: 'dnyanada-english-medium-school.webp' },
+    { name: 'GG International School', logo: 'gg-international-school.webp' },
+    { name: 'Golden Jubilee School, Jalna', logo: 'golden-jubilee-school.webp' },
+    { name: 'Gurukul English Medium School', logo: 'gurukul-english-medium-school.webp' },
+    { name: 'Hadas CBSE School, Nagpur', logo: 'hadas-cbse-school.webp' },
+    { name: 'Lakhotiya Bhutada High School', logo: 'lakhotiya-bhutada-highschool.webp' },
+    { name: 'Loyola Academy', logo: 'loyola-academy.webp' },
+    { name: 'Nashik Cambridge School', logo: 'nashik-cambridge-school.webp' },
+    { name: 'Global International School and Junior College, Nashik', logo: 'global-international-school-nashik.webp' },
+    { name: 'GEMS English Medium School, Nashik', logo: 'gems-english-medium-school-nashik.webp' },
+    { name: 'St. Vincent Pallotti School, Nashik', logo: 'st-vincent-pallotti-school-nashik.webp' },
+    { name: 'Wisdom High International School, Nashik', logo: 'wisdom-high-international-school-nashik.webp' },
+    { name: 'Delhi Public School, Nashik', logo: 'delhi-public-school-nashik.webp' },
+    { name: 'Vidya Vikas International School, Malegaon', logo: 'vidya-vikas-international-school-malegaon.webp' },
+    { name: 'Peevees Public School', logo: 'peevees-public-school.webp' },
+    { name: 'PK Foundation School', logo: 'pk-foundation-school.webp' },
+    { name: 'Radiance International School', logo: 'radiance-international-school.webp' },
+    { name: 'Shreemant Shivajiraje School', logo: 'shreemant-shivajiraje-school.webp' },
+    { name: "St. Xavier's School, Pune", logo: 'st-xaviers-school.webp' },
+    { name: 'Sumati Balwan School', logo: 'sumati-balwan-school.webp' },
+    { name: 'Thanekar International School', logo: 'thanekar-international-school.webp' },
+    { name: 'Vidyavalley International School', logo: 'vidyavalley-international-school.webp' },
+    { name: 'Vikhe Patil Memorial School', logo: 'vikhe-patil-memorial-school.webp' },
+    { name: 'VPDCPS School', logo: 'vpdcps-school.webp' },
+    { name: 'Little Blossoms School, Nashik', logo: 'little-blossoms-school-nashik.webp' },
+    { name: 'Clifford International School, Nashik', logo: 'clifford-international-school-nashik.webp' },
+    { name: 'New Grace Academy, Nashik', logo: 'new-grace-academy-nashik.webp' },
+    { name: 'SRN Mehta CBSE School, Kalburgi', logo: 'srn-mehta-cbse-school-kalburgi.webp' },
+    { name: "St. Joseph's Convent Senior Secondary School, Jalgaon", logo: 'st-josephs-convent-school-jalgaon.webp' },
+    { name: 'The Knowledge Habitat, Pune', logo: 'the-knowledge-habitat-pune.webp' }
   ];
 
   function createPartnerCard(school, isLoopDuplicate) {
@@ -593,6 +595,9 @@ function setDirectionIcon(icon, direction, family) {
  
     document.getElementById('form-container').style.display = 'none';
     document.getElementById('success-msg').style.display = 'block';
+    if (window.lahiTrack) window.lahiTrack('generate_lead', { form_name: 'register_interest', interest: interest || '(not set)' });
+    // Details shared: the Composite Skill Lab page's guide downloads won't ask again.
+    try { localStorage.setItem('lahi-csl-guide-unlocked-v1', '1'); } catch (e) { /* storage blocked */ }
   }
 
 // ══════════════════════════════════════════════════════════════
@@ -869,7 +874,28 @@ function loadCMSData() {
 }
 
 // ── Authoritative local FAQ data ──────────────────────────────
+// FAQs are written into index.html by tools/build-faq.py (so crawlers can read them).
+// Read them from the page; fall back to fetching faq-data.json only if they're missing.
 function loadFAQData() {
+  var staticItems = document.querySelectorAll('#faq-list .faq-item[data-faq-category]');
+  if (staticItems.length) {
+    allFAQs = Array.prototype.map.call(staticItems, function(el) {
+      var q = el.querySelector('.faq-q-text');
+      var a = el.querySelector('.faq-answer-inner');
+      return {
+        category: el.getAttribute('data-faq-category') || '',
+        question: q ? q.textContent : '',
+        answer: a ? a.textContent : '',
+        status: 'Active',
+        _el: el
+      };
+    });
+    console.log('[LAHI FAQ] ✅ Using', allFAQs.length, 'FAQs already in the page');
+    renderFAQCategories();
+    renderFAQs();
+    return;
+  }
+
   console.log('[LAHI FAQ] Loading authoritative local FAQ data...');
   console.log('[LAHI CMS] FAQ URL:', FAQ_JSON_URL);
   fetch(FAQ_JSON_URL)
@@ -1015,6 +1041,22 @@ function renderFAQs() {
 
   console.log('[LAHI FAQ] FAQs after filtering:', filtered.length);
 
+  // Pre-built items (from index.html): show/hide them instead of rebuilding,
+  // so every question stays in the page for search engines.
+  if (allFAQs.length && allFAQs[0]._el) {
+    var visible = new Set(filtered.map(function(record) { return record.faq; }));
+    allFAQs.forEach(function(faq) {
+      var show = visible.has(faq);
+      faq._el.hidden = !show;
+      if (!show && faq._el.classList.contains('open')) toggleFAQItem(faq._el);
+    });
+    if (empty) {
+      empty.style.display = filtered.length ? 'none' : 'block';
+      if (!filtered.length) empty.querySelector('p').textContent = 'No FAQs match your search. Try a different keyword or category.';
+    }
+    return;
+  }
+
   if (filtered.length === 0) {
     list.innerHTML = '';
     if (empty) {
@@ -1111,9 +1153,9 @@ function showFAQError() {
 //  WEBINAR RENDERING
 // ══════════════════════════════════════════════════════════════
 var LOCAL_WEBINAR_THUMBNAILS = {
-  'thumb1.jpg': './assets/webinar-thumbnails/Webinar Thumbnails - Lahi For Schools.png',
-  'thumb2.jpg': './assets/webinar-thumbnails/Webinar Thumbnails - Lahi For Schools (1).png',
-  'thumb3.jpg': './assets/webinar-thumbnails/Webinar Thumbnails - Lahi For Schools (2).png'
+  'thumb1.jpg': './assets/webinar-thumbnails/webinar-introduction-to-vocational-education.webp',
+  'thumb2.jpg': './assets/webinar-thumbnails/webinar-workplace-readiness-composite-skill-labs.webp',
+  'thumb3.jpg': './assets/webinar-thumbnails/webinar-teacher-orientation-assessment-readiness.webp'
 };
 
 function resolveWebinarThumbnail(thumbnail) {
@@ -1320,7 +1362,7 @@ console.log('[LAHI CMS] Module definitions complete — waiting for DOMContentLo
       platform: 'instagram',
       reelCode: 'Db2KxLbiFFk',
       sourceUrl: 'https://www.instagram.com/reel/Db2KxLbiFFk/',
-      poster: './assets/p1.png',
+      poster: './assets/students-renewable-energy-model-lab.webp',
       title: 'CSL Video 2',
       orientation: 'portrait',
       alt: 'Preview of CSL Video 2'
@@ -1418,7 +1460,7 @@ console.log('[LAHI CMS] Module definitions complete — waiting for DOMContentLo
       platform: 'instagram',
       reelCode: 'DcDJDIaCs8V',
       sourceUrl: 'https://www.instagram.com/reel/DcDJDIaCs8V/',
-      poster: './assets/new1.png',
+      poster: './assets/student-potting-plants-garden.webp',
       title: 'Independence Day Reel',
       orientation: 'portrait',
       alt: 'Preview of the Independence Day reel'
@@ -1458,7 +1500,7 @@ console.log('[LAHI CMS] Module definitions complete — waiting for DOMContentLo
     }
   ];
 
-  // Keep newest reels first. Store thumbnails at assets/instagram-reels/<shortcode>.jpg.
+  // Keep newest reels first. Store thumbnails at assets/instagram-reels/<shortcode>.webp.
   var instagramFeed = [
     {
       url: 'https://www.instagram.com/reel/DeMOdQIijgR/?stkn=MWlnZ3J0bW9scmY1dQ==',
@@ -1519,7 +1561,7 @@ console.log('[LAHI CMS] Module definitions complete — waiting for DOMContentLo
   function renderInstagramReels(root) {
     root.classList.add('is-loading');
     var reelCards = instagramFeed.map(function(item, index) {
-      var thumbnailUrl = 'assets/instagram-reels/' + encodeURIComponent(item.shortcode) + '.jpg';
+      var thumbnailUrl = 'assets/instagram-reels/' + encodeURIComponent(item.shortcode) + '.webp';
       var newBadge = index === 0
         ? '<span class="instagram-reel-new" aria-hidden="true">New</span>'
         : '';
@@ -2012,4 +2054,95 @@ console.log('[LAHI CMS] Module definitions complete — waiting for DOMContentLo
   instagramReelRoots.forEach(function(root) {
     renderInstagramReels(root);
   });
+})();
+
+// ══════════════════════════════════════════════════════════════
+//  TESTIMONIALS — scroll-snap row; arrows appear only when it overflows
+// ══════════════════════════════════════════════════════════════
+(function() {
+  document.querySelectorAll('[data-testimonials]').forEach(function(root) {
+    var track = root.querySelector('.testimonial-track');
+    var controls = root.querySelector('.testimonial-controls');
+    if (!track || !controls) return;
+    var buttons = controls.querySelectorAll('.testimonial-btn');
+    var pending = false;
+
+    function update() {
+      pending = false;
+      var max = track.scrollWidth - track.clientWidth;
+      controls.hidden = max <= 2;
+      buttons.forEach(function(btn) {
+        var dir = Number(btn.dataset.dir);
+        btn.disabled = dir < 0 ? track.scrollLeft <= 2 : track.scrollLeft >= max - 2;
+      });
+    }
+    function schedule() {
+      if (!pending) {
+        pending = true;
+        window.requestAnimationFrame(update);
+      }
+    }
+
+    buttons.forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        var card = track.querySelector('.testimonial-card');
+        var gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+        var step = card ? card.getBoundingClientRect().width + gap : track.clientWidth;
+        track.scrollBy({ left: step * Number(btn.dataset.dir) });
+      });
+    });
+    track.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    update();
+  });
+})();
+
+// ══════════════════════════════════════════════════════════════
+//  DEEP LINKS INTO RESOURCE TABS (#resources-webinars, #resources-brochures)
+// ══════════════════════════════════════════════════════════════
+(function() {
+  function openResourceTabFromHash() {
+    var match = /^#resources-(guides|webinars|brochures)$/.exec(window.location.hash);
+    if (!match) return;
+    var btn = document.querySelector('.res-tab[data-tab="' + match[1] + '"]');
+    var section = document.getElementById('resources');
+    if (btn && typeof switchResTab === 'function') switchResTab(btn);
+    if (section) section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  // #resource-<key> (e.g. from the Policy Context timeline): open Guides & Tools,
+  // expand that policy card and bring it into view.
+  function openResourceCardFromHash() {
+    var match = /^#resource-([a-z0-9-]+)$/.exec(window.location.hash);
+    if (!match) return;
+    var card = document.getElementById('resource-' + match[1]);
+    if (!card) return;
+    var guidesTab = document.querySelector('.res-tab[data-tab="guides"]');
+    if (guidesTab && typeof switchResTab === 'function') switchResTab(guidesTab);
+    if (!card.classList.contains('is-open')) {
+      var trigger = card.querySelector('.resource-card-visible');
+      if (trigger) trigger.click();
+    }
+    window.requestAnimationFrame(function() {
+      card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  }
+  function handleHash() {
+    openResourceTabFromHash();
+    openResourceCardFromHash();
+  }
+
+  window.addEventListener('hashchange', handleHash);
+  // Re-clicking a link whose hash is already current doesn't fire hashchange.
+  document.addEventListener('click', function(event) {
+    var link = event.target.closest && event.target.closest('a[href^="#resources-"], a[href^="#resource-"]');
+    if (link && link.getAttribute('href') === window.location.hash) {
+      event.preventDefault();
+      handleHash();
+    }
+  });
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', handleHash);
+  } else {
+    handleHash();
+  }
 })();
