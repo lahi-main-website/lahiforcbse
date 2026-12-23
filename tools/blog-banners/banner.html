@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<!-- Blog card / banner template (1600×900) in the style of the other blog banners:
+     brown panel with kicker, title and a numbered list on the left, photo on the right.
+     Rendered by tools/build-blog-banners.py as banner.html?b=<slug> -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1600px; height: 900px; overflow: hidden; }
+  .banner { display: flex; width: 1600px; height: 900px; font-family: 'Poppins', sans-serif; }
+  .panel { position: relative; width: 830px; flex: 0 0 auto; background: #7a4526; color: #fff; padding: 82px 80px 0; }
+  .kicker { font-size: 25px; font-weight: 400; letter-spacing: 0.04em; text-transform: uppercase; }
+  .kicker::after { content: ""; display: block; width: 70px; height: 4px; margin-top: 14px; background: #dd6b24; }
+  h1 { margin-top: 44px; font-size: 64px; line-height: 1.33; font-weight: 700; letter-spacing: -0.005em; }
+  ol { list-style: none; margin-top: 42px; display: grid; gap: 10px; }
+  li { display: flex; align-items: center; gap: 18px; font-size: 26px; font-weight: 400; }
+  li b { flex: 0 0 auto; width: 34px; height: 34px; border-radius: 50%; background: #dd6b24; display: grid; place-items: center; font-size: 17px; font-weight: 600; }
+  .foot { position: absolute; left: 80px; bottom: 40px; font-size: 20px; opacity: 0.92; }
+  .photo { flex: 1; position: relative; border-left: 8px solid #dd6b24; overflow: hidden; }
+  .photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+</style>
+</head>
+<body>
+<div class="banner" id="b"></div>
+<script>
+  var BANNERS = {
+    'how-to-choose-skill-education-partner': {
+      kicker: '12 questions to ask',
+      title: 'How to Choose a Skill Education Partner',
+      points: ['Programme credibility', 'Classroom delivery', 'Learning outcomes', 'School integration', 'Cost and sustainability'],
+      photo: 'how-to-choose-skill-education-partner-banner.jpg', pos: '30% 50%'
+    },
+    'teacher-readiness-skill-education': {
+      kicker: 'Teacher training',
+      title: 'The Teacher<br>Is the Lab',
+      points: ['Observe without judging', 'Welcome questions and experiments', 'Facilitate, don’t dictate', 'Connect learning to real life', 'Keep learning'],
+      photo: 'teacher-readiness-skill-education-01.webp', pos: '50% 72%'
+    }
+  };
+  var d = BANNERS[new URLSearchParams(location.search).get('b')];
+  document.getElementById('b').innerHTML =
+    '<div class="panel"><p class="kicker">' + d.kicker + '</p><h1>' + d.title + '</h1><ol>' +
+    d.points.map(function (p, i) { return '<li><b>' + (i + 1) + '</b>' + p + '</li>'; }).join('') +
+    '</ol><p class="foot">Lend A Hand India &nbsp;·&nbsp; Building A Skilled Tomorrow</p></div>' +
+    '<div class="photo"><img src="src/' + d.photo + '" style="object-position:' + d.pos + '" alt=""></div>';
+</script>
+</body>
+</html>

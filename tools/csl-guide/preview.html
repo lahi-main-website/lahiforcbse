@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<!-- Page previews of the Equipment guide for the Composite Skill Lab page.
+     Text is drawn as wavy "handwriting" lines so the preview shows the layout without giving the content away.
+     Rendered by tools/build-csl-guide.py as preview.html?page=1..3 -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@700&family=Fraunces:opsz,wght@9..144,800&display=swap" rel="stylesheet">
+<style>
+  :root { --ink: #1a1209; --cream: #faf7f2; --warm: #f5ede0; --brown: #894b07; --saffron: #e07b2a; --muted: #9b8b7a; --border: #e6dccd; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 496px; height: 702px; overflow: hidden; background: #fff; }
+  .page { width: 496px; height: 702px; display: flex; flex-direction: column; padding: 0 34px; }
+  .head { display: flex; align-items: center; justify-content: space-between; height: 64px; border-bottom: 2px solid var(--saffron); margin: 0 -34px; padding: 0 34px; }
+  .head img { height: 30px; }
+  .head span { font: 700 7px/1 'DM Sans', sans-serif; letter-spacing: .14em; color: var(--brown); }
+  .body { flex: 1; padding-top: 18px; }
+  h1 { font: 800 21px/1.12 'Fraunces', serif; color: var(--ink); margin-bottom: 8px; }
+  .gap { height: 14px; }
+  .h2 { display: flex; align-items: center; gap: 6px; margin: 12px 0 8px; }
+  .h2 b { font: 800 13px/1 'Fraunces', serif; color: var(--saffron); }
+  .h2 span { font: 800 13px/1 'Fraunces', serif; color: var(--ink); }
+  .h3 { font: 700 10px/1 'DM Sans', sans-serif; color: var(--brown); margin-bottom: 8px; }
+  .th-t { font: 700 7.5px/1 'DM Sans', sans-serif; color: #fff; white-space: nowrap; }
+  .table { border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
+  .tr { display: grid; gap: 12px; padding: 0 10px; height: 19px; align-items: center; border-top: 1px solid var(--border); }
+  .tr:nth-child(odd) { background: var(--cream); }
+  .tr.th { background: var(--brown); border-top: 0; height: 20px; }
+  .bullet { display: flex; align-items: center; gap: 7px; height: 15px; }
+  .bullet::before { content: ""; width: 4px; height: 4px; border-radius: 50%; background: var(--saffron); flex: 0 0 auto; }
+  .callout { background: var(--warm); border-left: 3px solid var(--saffron); border-radius: 0 6px 6px 0; padding: 7px 10px; margin-bottom: 10px; }
+  .photo, .poster { width: 100%; display: block; border-radius: 4px; object-fit: cover; }
+  .photo { height: 140px; }
+  .poster { height: 176px; object-fit: contain; background: var(--cream); margin-top: 8px; }
+  .foot { display: flex; justify-content: space-between; align-items: center; height: 40px; border-top: 1px solid var(--border); }
+  svg.w { display: block; overflow: visible; }
+</style>
+</head>
+<body>
+<div class="page" id="page"></div>
+<script>
+(function () {
+  // Seeded random numbers so every build draws the same squiggles.
+  var seed = 7;
+  function rnd() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
+  function between(a, b) { return a + rnd() * (b - a); }
+
+  // One line of "writing": words drawn as small connected waves, with pen lifts between words.
+  function squiggle(width, opts) {
+    opts = opts || {};
+    var h = opts.h || 7, color = opts.color || '#b9aa98', stroke = opts.stroke || 1.3;
+    var mid = h / 2, x = 0, d = '';
+    while (x < width - 8) {
+      var word = Math.min(between(14, 42), width - x);
+      if (word < 8) break;
+      d += 'M' + x.toFixed(1) + ' ' + mid.toFixed(1);
+      var end = x + word, up = true;
+      while (x < end - 2) {
+        var step = between(2.6, 4.2), amp = between(1.4, mid - 0.4) * (rnd() < 0.15 ? 1.25 : 1);
+        var nx = Math.min(x + step, end), y = up ? mid - amp : mid + amp;
+        d += ' Q' + (x + (nx - x) / 2).toFixed(1) + ' ' + y.toFixed(1) + ' ' + nx.toFixed(1) + ' ' + mid.toFixed(1);
+        x = nx; up = !up;
+      }
+      x += between(4, 7);
+    }
+    return '<svg class="w" width="' + width + '" height="' + h + '" viewBox="0 0 ' + width + ' ' + h + '"><path d="' + d +
+      '" fill="none" stroke="' + color + '" stroke-width="' + stroke + '" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  }
+
+  var W = 428; // text width inside the page
+  function lines(n, opts, last) {
+    var out = '';
+    for (var i = 0; i < n; i++) out += '<div style="margin-bottom:5px">' + squiggle(i === n - 1 && last ? last : W, opts) + '</div>';
+    return out;
+  }
+  function heading(num, text) { return '<div class="h2"><b>' + num + '</b><span>' + text + '</span></div>'; }
+  function sub(text) { return '<div class="h3">' + text + '</div>'; }
+  function table(cols, rows, heads) {
+    var tpl = 'grid-template-columns:' + cols.map(function (c) { return c + 'fr'; }).join(' ');
+    var out = '<div class="table"><div class="tr th" style="' + tpl + '">';
+    heads.forEach(function (h) { out += '<span class="th-t">' + h + '</span>'; });
+    out += '</div>';
+    for (var r = 0; r < rows; r++) {
+      out += '<div class="tr" style="' + tpl + '">';
+      cols.forEach(function (c, i) {
+        var colW = (W - 20 - 12 * (cols.length - 1)) * c / cols.reduce(function (a, b) { return a + b; }, 0);
+        out += squiggle(Math.round(i === 0 ? between(44, colW - 6) : between(colW * 0.45, colW - 4)), { color: i === 0 ? '#6e5a46' : '#b9aa98', stroke: i === 0 ? 1.5 : 1.2 });
+      });
+      out += '</div>';
+    }
+    return out + '</div>';
+  }
+  function bullets(n) { var o = ''; for (var i = 0; i < n; i++) o += '<div class="bullet">' + squiggle(Math.round(between(170, 400))) + '</div>'; return o; }
+
+  var head = '<div class="head"><img src="../../assets/logo-lahi.png" alt=""><span>COMPOSITE SKILL LAB GUIDE</span></div>';
+  function foot(n) {
+    return '<div class="foot">' + squiggle(52, { color: '#c98a4a', stroke: 1.4 }) + squiggle(110) + squiggle(36) + '</div>';
+  }
+
+  var page = Number(new URLSearchParams(location.search).get('page') || 1), body = '';
+  if (page === 1) {
+    body = '<h1>Composite Skill Lab: Equipment, Signage and Safety</h1>' + lines(1, {}, 330) + '<div class="gap"></div>' +
+      heading('1.', 'Furniture and storage') + table([1, 2.4], 7, ['Item', 'CBSE suggestion (for a 30 × 20 ft lab)']) + heading('2.', 'Signage') + bullets(4);
+  } else if (page === 2) {
+    body = heading('3.', 'Safety') + '<div class="callout"><div style="margin-bottom:5px">' + squiggle(396, { color: '#a8957f' }) + '</div>' + squiggle(250, { color: '#a8957f' }) + '</div>' +
+      '<img class="photo" src="../../assets/csl/csl-safety-corner-entrance.webp" alt="">' +
+      '<div style="margin-top:6px">' + squiggle(380, { h: 6 }) + '</div>' +
+      '<img class="poster" src="../../assets/csl/csl-safety-poster-gardening-agriculture.webp" alt="">' +
+      '<div style="margin-top:6px">' + squiggle(360, { h: 6 }) + '</div>';
+  } else {
+    body = sub('Minimum kit for a class of 40') + table([1, 2.2, 0.5], 6, ['Item', 'Specification', 'Qty']) +
+      '<div style="margin-top:12px">' + sub('Who does what') + '</div>' + bullets(5) +
+      '<div style="margin-top:4px">' + squiggle(150) + '</div>' + heading('4.', 'Technology and AI') + bullets(4);
+  }
+  document.getElementById('page').innerHTML = head + '<div class="body">' + body + '</div>' + foot(page);
+})();
+</script>
+</body>
+</html>

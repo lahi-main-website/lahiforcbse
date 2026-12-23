@@ -6,7 +6,27 @@
   <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32x32.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Google Analytics (GA4) + Consent Mode v2: analytics cookies are used only after the visitor accepts (see analytics.js) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    (function () {
+      var choice = null;
+      try { choice = localStorage.getItem('lahi-analytics-consent'); } catch (e) {}
+      gtag('consent', 'default', {
+        analytics_storage: choice === 'granted' ? 'granted' : 'denied',
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied'
+      });
+    })();
+    gtag('js', new Date());
+    gtag('config', 'G-2FQH5SQFW0');
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-2FQH5SQFW0"></script>
   <title>CBSE Class 9 Timetable Generator</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon.png" />
+  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.2/babel.min.js"></script>
@@ -163,6 +183,7 @@
       });
     }
   </script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "@id": "https://lahiforschools.lendahandindia.org/#organization", "name": "Lend A Hand India", "url": "https://lahiforschools.lendahandindia.org/", "logo": "https://lahiforschools.lendahandindia.org/assets/logo-lahi.png", "description": "Lend A Hand India helps schools implement skill education aligned to NEP 2020 and CBSE, through teacher training, Composite Skill Labs, career guidance and internships.", "sameAs": ["https://www.lendahandindia.org", "https://www.youtube.com/@LendAHandIndia", "https://www.instagram.com/lendahandindia/", "https://www.facebook.com/lendahandindia/", "https://in.linkedin.com/company/lendahandindia"], "contactPoint": {"@type": "ContactPoint", "contactType": "customer support", "email": "schools@lendahandindia.org", "telephone": "+91-20-2563-0090"}}</script>
 </head>
 <body>
   <div id="root"></div>
@@ -879,5 +900,6 @@
     const root = ReactDOM.createRoot(document.getElementById("root"));
     root.render(<App />);
   </script>
+  <script src="analytics.js"></script>
 </body>
 </html>

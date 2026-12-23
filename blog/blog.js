@@ -35,29 +35,36 @@
       });
     });
   }
-  // ---- mobile resources dropdown ----
-  var mRes = document.querySelector('.mobile-nav-dropdown');
-  var mTog = document.querySelector('.mobile-dropdown-toggle');
-  if (mRes && mTog) {
+  // ---- mobile nav dropdowns (What We Offer, Resources) ----
+  document.querySelectorAll('.mobile-nav-dropdown').forEach(function (mRes) {
+    var mTog = mRes.querySelector('.mobile-dropdown-toggle');
+    if (!mTog) return;
     mTog.addEventListener('click', function () {
       var open = mRes.classList.toggle('is-open');
       mTog.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
-  }
-  // ---- desktop resources dropdown ----
-  var dd = document.getElementById('resources-dropdown');
-  var ddTog = dd && dd.querySelector('.dropdown-toggle');
-  if (dd && ddTog) {
+  });
+  // ---- desktop nav dropdowns ----
+  document.querySelectorAll('.nav-links .dropdown').forEach(function (dd) {
+    var ddTog = dd.querySelector('.dropdown-toggle');
+    if (!ddTog) return;
     ddTog.addEventListener('click', function (e) {
       e.stopPropagation();
+      document.querySelectorAll('.nav-links .dropdown.is-open').forEach(function (other) {
+        if (other === dd) return;
+        other.classList.remove('is-open');
+        var t = other.querySelector('.dropdown-toggle');
+        if (t) t.setAttribute('aria-expanded', 'false');
+      });
       var open = dd.classList.toggle('is-open');
       ddTog.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
-    document.addEventListener('click', function () {
+    document.addEventListener('click', function (e) {
+      if (dd.contains(e.target)) return;
       dd.classList.remove('is-open');
       ddTog.setAttribute('aria-expanded', 'false');
     });
-  }
+  });
   // ---- article: reading progress bar ----
   var progressBar = document.getElementById('reading-progress-bar');
   var articleBody = document.querySelector('.article-body');
@@ -115,6 +122,108 @@
     }, { passive: true });
     syncNudge();
   }
+
+  // ---- blog link previews: hovering (or focusing) a link to another post shows its card by the pointer ----
+  (function () {
+    if (!window.matchMedia || !window.matchMedia('(hover: hover) and (pointer: fine)').matches || !window.fetch || !window.DOMParser) return;
+    var POST = /\/blog\/([a-z0-9-]+)\/(?:index\.html)?$/;
+    var SKIP = 'nav, header, footer, .blog-card, .related-card, .article-back, .next-nudge, .btn-primary, .btn-secondary, [data-no-preview]';
+    var here = (location.pathname.match(POST) || [])[1];
+    var cards = null, loading = null, card = null, timer = 0, hideTimer = 0, current = null, mouse = { x: 0, y: 0 };
+
+    function slugOf(a) {
+      if (!a.href || a.target === '_blank' || a.closest(SKIP) || a.querySelector('img')) return null;
+      var u; try { u = new URL(a.href, location.href); } catch (e) { return null; }
+      if (u.origin !== location.origin || u.hash) return null;
+      var m = u.pathname.match(POST);
+      return m && m[1] !== here ? { slug: m[1], listing: u.href.replace(POST, '/blog/') } : null;
+    }
+
+    // Read every card from the blog listing once.
+    function load(listing) {
+      if (loading) return loading;
+      loading = fetch(listing, { credentials: 'same-origin' }).then(function (r) { return r.text(); }).then(function (html) {
+        var doc = new DOMParser().parseFromString(html, 'text/html');
+        cards = {};
+        doc.querySelectorAll('a.blog-card').forEach(function (c) {
+          var href = new URL(c.getAttribute('href'), listing).pathname.match(POST);
+          var img = c.querySelector('.blog-card-media img');
+          var top = c.querySelectorAll('.blog-card-top span:not(.blog-card-sep)');
+          if (!href) return;
+          cards[href[1]] = {
+            img: img ? new URL(img.getAttribute('src'), listing).href : '',
+            title: (c.querySelector('.blog-card-title') || {}).textContent || '',
+            excerpt: (c.querySelector('.blog-card-excerpt') || {}).textContent || '',
+            meta: Array.prototype.map.call(top, function (t) { return t.textContent.trim(); }).filter(Boolean).join(' · ')
+          };
+        });
+        return cards;
+      }).catch(function () { cards = {}; return cards; });
+      return loading;
+    }
+
+    function build() {
+      card = document.createElement('div');
+      card.className = 'link-preview';
+      card.setAttribute('aria-hidden', 'true');
+      card.innerHTML = '<div class="link-preview-media"><img alt="" width="1600" height="900" decoding="async"></div>' +
+        '<div class="link-preview-body"><p class="link-preview-meta"></p><p class="link-preview-title"></p><p class="link-preview-excerpt"></p>' +
+        '<span class="link-preview-cta">Read article →</span></div>';
+      document.body.appendChild(card);
+    }
+
+    function place(x, y) {
+      var w = card.offsetWidth, h = card.offsetHeight, gap = 18, vw = document.documentElement.clientWidth, vh = window.innerHeight;
+      var left = Math.min(Math.max(12, x + gap), vw - w - 12);
+      var top = y + gap + h > vh - 12 ? y - gap - h : y + gap;
+      card.style.left = left + 'px';
+      card.style.top = Math.max(12, top) + 'px';
+    }
+
+    function show(a, info, viaFocus) {
+      var d = cards && cards[info.slug];
+      if (!d || current !== a) return;
+      if (!card) build();
+      card.querySelector('img').src = d.img;
+      card.querySelector('.link-preview-meta').textContent = d.meta;
+      card.querySelector('.link-preview-title').textContent = d.title;
+      card.querySelector('.link-preview-excerpt').textContent = d.excerpt;
+      card.classList.add('is-visible');
+      if (viaFocus) { var r = a.getBoundingClientRect(); place(r.left, r.bottom); } else place(mouse.x, mouse.y);
+    }
+
+    function hide() {
+      clearTimeout(timer); current = null;
+      if (card) card.classList.remove('is-visible');
+    }
+
+    function start(a, viaFocus) {
+      var info = slugOf(a);
+      if (!info) return;
+      clearTimeout(hideTimer); clearTimeout(timer);
+      current = a;
+      load(info.listing);
+      loading.then(function (all) { var d = all && all[info.slug]; if (d && d.img) new Image().src = d.img; }); // warm the photo during the delay
+      timer = setTimeout(function () { loading.then(function () { show(a, info, viaFocus); }); }, 280);
+    }
+
+    document.addEventListener('mouseover', function (e) {
+      var a = e.target.closest && e.target.closest('a[href]');
+      if (a && a !== current) start(a, false);
+    });
+    document.addEventListener('mouseout', function (e) {
+      var a = e.target.closest && e.target.closest('a[href]');
+      if (a && a === current && !a.contains(e.relatedTarget)) hideTimer = setTimeout(hide, 80);
+    });
+    document.addEventListener('mousemove', function (e) {
+      mouse.x = e.clientX; mouse.y = e.clientY;
+      if (card && card.classList.contains('is-visible') && current) place(mouse.x, mouse.y);
+    }, { passive: true });
+    document.addEventListener('focusin', function (e) { var a = e.target.closest && e.target.closest('a[href]'); if (a) start(a, true); });
+    document.addEventListener('focusout', hide);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') hide(); });
+    window.addEventListener('scroll', hide, { passive: true });
+  })();
 
   // ---- listing: tag filter + pagination ----
   var PAGE_SIZE = 15;
