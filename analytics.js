@@ -98,9 +98,8 @@
     banner.setAttribute('aria-live', 'polite');
     banner.setAttribute('aria-label', 'Cookie preferences');
     banner.innerHTML =
-      '<p class="cookie-notice-text"><strong>We value your privacy.</strong> ' +
-      'With your permission, we use analytics cookies (Google Analytics) to understand how visitors use this site so we can improve it. ' +
-      'We don’t use advertising cookies. You can change your choice anytime from “Cookie settings” in the footer.</p>' +
+      '<p class="cookie-notice-text">May we use analytics cookies (Google Analytics) to improve this site? ' +
+      'No advertising cookies. Change this anytime in the footer.</p>' +
       '<div class="cookie-notice-actions">' +
       '<button type="button" class="cookie-btn cookie-btn--ghost" data-consent="denied">Decline</button>' +
       '<button type="button" class="cookie-btn cookie-btn--primary" data-consent="granted">Accept</button>' +

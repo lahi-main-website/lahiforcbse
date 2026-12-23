@@ -1529,6 +1529,24 @@ console.log('[LAHI CMS] Module definitions complete — waiting for DOMContentLo
     }
   ];
 
+  // Hero button "Enter a Composite Skill Lab": not listed in galleryAlbums, so it stays out of the Gallery section.
+  var heroVideoAlbum = {
+    id: 'hero-composite-skill-lab',
+    title: 'Enter a Composite Skill Lab',
+    coverIndex: galleryMedia.length,
+    itemIndexes: [galleryMedia.length]
+  };
+  galleryMedia.push({
+    type: 'video',
+    platform: 'youtube',
+    sourceUrl: 'https://youtu.be/HaifUjCYamE',
+    src: 'https://www.youtube-nocookie.com/embed/HaifUjCYamE',
+    poster: './assets/students-composite-skill-lab-experiment.webp',
+    title: 'Composite Skill Lab by Lend A Hand India',
+    orientation: 'landscape',
+    alt: 'Preview of the Composite Skill Lab video'
+  });
+
   var prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   var viewer = albumRoots.length ? createGalleryViewer() : null;
 
@@ -1796,7 +1814,7 @@ console.log('[LAHI CMS] Module definitions complete — waiting for DOMContentLo
       '<div class="gallery-viewer-dialog" role="dialog" aria-modal="true" aria-labelledby="gallery-viewer-title">' +
         '<div class="gallery-viewer-topbar">' +
           '<h2 id="gallery-viewer-title"></h2>' +
-          '<button type="button" class="gallery-viewer-close" aria-label="Close album viewer">' +
+          '<button type="button" class="gallery-viewer-close" aria-label="Close viewer">' +
             '<svg class="gallery-close-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" aria-hidden="true" focusable="false">' +
               '<rect width="256" height="256" fill="none"></rect>' +
               '<line x1="200" y1="56" x2="56" y2="200" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="24"></line>' +
@@ -1945,7 +1963,7 @@ console.log('[LAHI CMS] Module definitions complete — waiting for DOMContentLo
     }
 
     function select(index, announce) {
-      if (!currentAlbum) return;
+      if (!currentAlbum || currentAlbum.itemIndexes.length < 2) return; // nothing to move to; don't restart the video
       activeIndex = normalizedIndex(index, currentAlbum.itemIndexes.length);
       renderStage(announce);
     }
@@ -1967,6 +1985,7 @@ console.log('[LAHI CMS] Module definitions complete — waiting for DOMContentLo
             imageMarkup(item, 'gallery-viewer-thumb-image') + playMarkup(item) +
           '</button>';
       }).join('');
+      filmstrip.style.visibility = album === heroVideoAlbum ? 'hidden' : ''; // one video, nothing to choose
       renderStage(false);
 
       overlay.hidden = false;
@@ -2054,6 +2073,16 @@ console.log('[LAHI CMS] Module definitions complete — waiting for DOMContentLo
   instagramReelRoots.forEach(function(root) {
     renderInstagramReels(root);
   });
+
+  var heroVideoCta = document.getElementById('hero-csl-cta');
+  if (heroVideoCta && viewer) {
+    heroVideoCta.addEventListener('click', function(event) {
+      // Ctrl/Cmd/Shift-click still opens the YouTube link in a new tab.
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      viewer.open(heroVideoAlbum, 0, heroVideoCta);
+    });
+  }
 })();
 
 // ══════════════════════════════════════════════════════════════

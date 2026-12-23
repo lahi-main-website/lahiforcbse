@@ -601,8 +601,8 @@ section {
   opacity: 0;
   transform: translateY(20px);
   transition:
-    opacity 0.55s ease,
-    transform 0.55s ease;
+    opacity 1s ease,
+    transform 1s ease;
 }
 .reveal.visible {
   opacity: 1;
